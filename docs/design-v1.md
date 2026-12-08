@@ -198,12 +198,24 @@ tumblbug-study 작성자가 14~16주차를 마치고 남긴 말이 튜터가 필
 | 할 일 | 어디 | 까닭 |
 |---|---|---|
 | 라이선스 정하기 (권장: 코드 MIT, 교재 글 CC BY-NC-SA 4.0) | tumblbug-study | 지금 없음 → 남이 fork해 공부·PR하기 애매 |
-| 2단계 화면 이름 "Buy Me a Coffee" → 가상 이름 | `projects/02-buy-me-a-coffee-clone/app/layout.js:5`, `app/page.js:10`, 교재 1주차 ✅ 문구 | 원 서비스 이름이 공개 주소로 배포됨 (1·3·4단계는 이미 가상 이름) |
+| 실제 서비스 이름 정리 (**앤디 확인 필요**) | 아래 "실제 서비스 이름" 참고 | 모든 단계가 레퍼런스 서비스 이름을 그대로 쓴다 |
 | Figma 예시 파일을 Can view 링크로 공유하고 "Viewers can copy, share, and export" 를 켜 둠 | Figma 공유 설정 | 학습자가 자기 Figma로 복사해 가려면 필요 |
 | 예시 IP `3.34.218.244` 를 문서용 주소로 바꾸기 (예: `203.0.113.10` → `203-0-113-10.sslip.io`) | `projects/04-tumblbug-mvp/.github/workflows/ec2.yml:113`, `deploy/compose.prod.yaml:24`, `docs/aws.md:140`, `load/oversell.js:5`, 루트 `.github/workflows/tumblbug-ec2.yml:120`, 교재 `week16.html` 548·755·921행 | AWS 공식 IP 범위(서울 리전 EC2)와 역방향 DNS(`ec2-3-34-218-244.ap-northeast-2.compute.amazonaws.com`)로 보면 **실제 AWS 서버 주소**다. 예시용 주소 범위(`203.0.113.0/24`, 저장소의 다른 시험 코드가 이미 씀)가 아니다. 지금 다른 사람에게 할당됐을 수 있어, 학습자가 접속하거나 부하 테스트를 보내면 안 됨 |
 | 2단계 토스 테스트 키 안내 바꾸기 | `docs/02-buy-me-a-coffee-clone/tutorial/week2.html` 156~157행 | 아래 "토스 테스트 키" 참고 |
 | 교재 깨진 안내 고치기 | `docs/tumblbug-study-review/` 의 "문제" 절 | 6절 "교재 안의 깨진 안내". 고치기 전까지는 튜터가 그 step에서 알림 |
 | 기준 버전 맞추기 | tumblbug-study는 Next.js 16.3.6, 튜터 standards는 16.4 | 작은 차이 — 튜터는 교재 버전을 따르고 차이만 알림 |
+
+**실제 서비스 이름** (tumblbug-study 커밋 faf8d59에서 센 것)
+
+| 어디 | Linktree | Buy Me a Coffee | 당근마켓 | 텀블벅 |
+|---|---|---|---|---|
+| 저장소 이름 | | | | `tumblbug-study` |
+| 폴더·package.json 이름 | `01-linktree-clone` | `02-buy-me-a-coffee-clone` | (`03-marketplace-clone`) | `04-tumblbug-mvp` |
+| git 태그 접두어 | `linktree-` 12개 | `coffee-` 9개 | (`market-` 13개) | `tumblbug-` 54개 |
+| 교재 제목(`<title>`) | Linktree 클론 교재 | Buy Me a Coffee 클론 교재 | 당근마켓 미니 클론 교재 | 모아(텀블벅 클론) 교재 |
+| 교재·문서 파일 수 | 24 | 9 | 11 | 41 |
+| 만든 앱 화면 제목 | My Links | **Buy Me a Coffee** (`app/layout.js:5`, `app/page.js:10`, 교재 1주차 ✅ 문구) | 동네 마켓 | 모아 |
+| 공개 배포 주소·운영 이름 | | | | **`tumblbug-study.vercel.app`**(`docs/accounts.md:13`, 케이스 스터디), Sentry 프로젝트 `tumblbug-study`, DB `tumblbug_dev`·`tumblbug_test` |
 
 **토스 테스트 키** (2단계 교재의 `test_gck_docs_Ovk5…`·`test_gsk_docs_OaPz…`)
 
