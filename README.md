@@ -184,6 +184,13 @@ claude plugin update uiux-tutor@uiux-tutor-market
 | 범위 | 79개 회차 (HTML·CSS → Figma → JavaScript → Git → React → Next.js → 배포 → 프로젝트 2개) |
 | 미션 | 229개 (회차마다 배우기 재료·힌트 3단계·원본 닮음 기준) |
 
+## 12. 라이선스
+
+[MIT](LICENSE) — 누구나 자유롭게 쓰고 고치고 다시 배포할 수 있어요. 다시 배포할 때는 저작권 고지(`Copyright (c) 2026 joona0306`)와 MIT 허락 문구를 함께 남겨 주세요. PR로 보내 주신 내용도 MIT로 들어와요.
+
+- 예외: `docs/demo.gif` 안에 보이는 원본 사이트(대한민국 구석구석) 화면은 그 사이트의 것이라 MIT에 들어가지 않아요.
+- 튜터가 강의 모드에서 쓰는 강의 [uiux-frontend-course](https://github.com/joona0306/uiux-frontend-course)는 따로 라이선스가 있어요(코드 MIT, 수업 글 CC BY-NC-SA 4.0, 사진 Unsplash License).
+
 ---
 
 의견이나 고칠 점은 이 저장소 **Issues** 에 남겨 주세요. 튜터 화면을 그대로 붙여 주면 가장 빨리 고칠 수 있어요.
@@ -193,6 +200,7 @@ claude plugin update uiux-tutor@uiux-tutor-market
 
 | 버전 | 날짜 | 바뀐 것 |
 |---|---|---|
+| 0.11.1 | 2026-12-08 | MIT 라이선스(`LICENSE`) |
 | 0.11.0 | 2026-12-08 | 강의 모드(사이트 없이 강의를 회차대로: 따라 치기 → 기본 → 도전, 강의 정답과 견줘 평가) · React(49)부터 시작할 때 선수 개념 진단과 짧은 수업 · 혼자/수업 구분, 팀 회차 혼자 버전 · `모드 바꾸기` |
 | 0.10.0 | 2026-12-08 | 힌트·정답은 달라고 하면 언제나 바로 줌 — 점검 회차(21·45·62)·복습 회차·`복습` 문제도 같음 |
 | 0.9.0 | 2026-11-26 | 질문에 기억으로 답하지 않고 내 파일·화면·오류·원본을 먼저 확인한 뒤 답함 · 4회차부터 평가마다 "기본 점검"(접근성·웹표준·SEO) · SEO 보강: 탭 제목·메타 설명(W04), Lighthouse SEO(W20), 공유 미리보기 `openGraph`(N67), `sitemap`·`robots`(R05) |
