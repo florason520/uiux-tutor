@@ -46,7 +46,7 @@
 
 ## 항목
 
-- `part`: 지금 어느 부에 있는지. `1`(1부 기초, 강의 1~79회차) | `2`(2부 프로덕트). 2부의 `product` 기록은 2부 단계별 진행을 더할 때 이 파일에 더한다(설계 문서 8절). 지금 튜터는 `1` 만 쓴다.
+- `part`: 지금 어느 부에 있는지. `1`(1부 기초, 강의 1~79회차) | `2`(2부 프로덕트 — 아래 "2부 — `product`").
 - `course.path`: 학습자 컴퓨터의 강의 폴더. `source`: `"git"` | `"zip"`. `commit`: `git -C <path> rev-parse --short HEAD` 결과(ZIP이면 `"zip"`). `checked_at`: 확인한 날.
 - `start`: 원하는 진도부터 시작했을 때의 기록. 1회차부터 시작했으면 `{ "at": 1, "skipped": null, "made": [], "checked": [] }`.
   - `at`: 시작한 회차 번호.
@@ -107,6 +107,50 @@
 - `site.terms`: 이용약관 확인 결과 한 줄
 - 로그인한 화면에서 본 개인정보는 어디에도 적지 않는다(구조만)
 - 상태 줄(`hooks/status.ts`)은 `site.map`·`site.flows` 가 있으면 구역·흐름 칸을 더하고, 없으면 진행률과 사용량만 보여 준다.
+
+## 2부 — `product`
+
+2부를 시작하면(SKILL 7절·8-1) `part: 2` 로 바꾸고 `product` 를 더한다. 1부 기록(`units` 등)은 그대로 둔다(복습 재료). 2부부터 바로 시작한 학습자는 `units` 가 없어도 된다.
+
+```json
+{
+  "part": 2,
+  "product": {
+    "kind": "clone",
+    "reference": "https://example.com",
+    "scale": "small",
+    "name": "가상 이름: 모임 노트",
+    "repo": "C:/dev/moim-note-study",
+    "stage": "구현",
+    "step": "impl-auth",
+    "start": { "at": "plan-pick", "skipped": null, "made": [] },
+    "artifacts": { "reverse": "docs/reverse.md", "prd": "docs/prd.md", "data_model": "docs/data-model.md", "figma": "https://www.figma.com/design/…", "case_study": null },
+    "steps": [
+      { "id": "plan-pick", "stage": "기획", "status": "done", "criteria": ["…"], "done_at": "2026-12-09", "hints": 0, "attempts": 1, "answer_seen": false, "feedback": [] },
+      { "id": "impl-auth", "stage": "구현", "status": "doing", "criteria": ["…"], "hints": 1, "attempts": 1, "feedback": ["시도 1: 삭제 서버 액션에 소유자 검사 없음"] },
+      { "id": "deploy-first", "stage": "배포", "status": "todo" }
+    ],
+    "flows": [ { "name": "모임 만들기", "designed": true, "built": true, "tested": false } ],
+    "deploys": { "preview": false, "production": null, "server": false, "rollback_practiced": false },
+    "ops": { "users": 0, "metrics": [], "incidents": [] },
+    "dod": { "done": 6, "total": 17, "skipped": [ { "item": "사용성 테스트", "why": "사람 없음" } ] }
+  },
+  "products_done": []
+}
+```
+
+- `kind`: `"clone"`(역설계) | `"own"`(내 주제). `reference`: 클론 원본 주소(내 주제면 `null`). `scale`: `"small"` | `"large"`.
+- `name`: 화면에 쓰는 가상 이름. `repo`: 학습자 프로젝트 저장소 경로(튜터는 읽기만).
+- `stage`·`step`: 지금 단계와 [product-map.md](product-map.md)의 step 이름.
+- `start`: 2부 시작점. `at` = 시작한 step, `skipped` = 건너뛴 step 이름 목록(처음부터 했으면 `null`), `made` = 짧게 먼저 만든 앞 산출물(예: `"한 장 범위표 docs/scope.md"`). 확인을 마친 개념은 최상위 `start.checked` 에 함께 넣는다(1부 개념 ID와 2부 step 이름). 최상위 `start` 가 없으면(2부부터 시작) `{ "at": null, "skipped": null, "made": [], "checked": [] }` 로 만든다.
+- `steps[]`: 이 프로젝트 계획. `status`: `todo` | `doing` | `done` | `skipped`. `criteria`: step을 줄 때 보여 준 완료 기준 그대로. 나머지 칸은 1부 미션과 같은 뜻.
+- `flows[]`: PRD 핵심 흐름. `designed`(시안), `built`(구현해 끝까지 동작), `tested`(흐름 테스트 또는 사용성 테스트).
+- `deploys`: `preview`(PR 미리보기), `production`(배포 주소), `server`(Docker·AWS 배포), `rollback_practiced`.
+- `ops`: `users`(실제 사용자 수만, 개인정보 없이), `metrics`(`{ "name", "before", "after", "period" }`), `incidents`(장애 회고 파일 경로).
+- `dod`: 완료 기준 `done`/`total`, `skipped`(`{ "item", "why" }`, why = `원하지 않음`·`사람 없음`·`앞에서 건너뜀`·`서비스에 없음`).
+- `products_done`: 끝낸 프로젝트의 `product` 를 그대로 옮겨 둔 목록.
+- 상태 줄(`hooks/status.ts`)은 `part: 2` 면 `📚 2부 작은 프로젝트(클론) · impl-auth · 완료 기준 6/17 · 흐름 구현 1/2` 처럼 보여 준다.
+- 사용자 개인정보, 운영 DB 내용, 키·토큰·DB 주소·AWS 계정 번호는 넣지 않는다.
 
 ## 예전 진도 파일 (0.11 이전) — `mode`·`setting`
 

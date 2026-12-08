@@ -5,12 +5,37 @@
 import type { EngineInterface, Register, SessionRateLimit } from 'claude-code'
 
 type Mission = { status?: string; optional?: boolean }
+type Product = {
+  kind?: string
+  scale?: string
+  step?: string
+  flows?: { built?: boolean }[]
+  dod?: { done?: number; total?: number }
+}
 type Progress = {
+  part?: number
   units?: { missions?: Mission[] }[]
   site?: { map?: { status?: string }[]; flows?: { status?: string }[] }
+  product?: Product
 }
 
 const PROGRESS = '.tutor/progress.json'
+
+// 2부: 프로젝트 규모·종류 · 지금 step · 완료 기준 · 흐름 구현
+function productParts(p: Product): string[] {
+  const scale = p.scale === 'large' ? '큰' : '작은'
+  const kind = p.kind === 'clone' ? '클론' : p.kind === 'own' ? '내 주제' : ''
+  const parts = [`📚 2부 ${scale} 프로젝트${kind ? `(${kind})` : ''}`]
+  if (p.step) parts.push(p.step)
+  if (typeof p.dod?.total === 'number' && p.dod.total > 0) {
+    parts.push(`완료 기준 ${p.dod.done ?? 0}/${p.dod.total}`)
+  }
+  const flows = p.flows ?? []
+  if (flows.length > 0) {
+    parts.push(`흐름 구현 ${flows.filter(f => f.built === true).length}/${flows.length}`)
+  }
+  return parts
+}
 
 // 진도 파일에서 앞부분(진행률·구역·흐름)을 만든다. 없거나 깨졌으면 빈 목록.
 async function progressParts($: EngineInterface): Promise<string[]> {
@@ -20,6 +45,7 @@ async function progressParts($: EngineInterface): Promise<string[]> {
   } catch {
     return []
   }
+  if (g.part === 2 && g.product) return productParts(g.product)
   const parts: string[] = []
   const all = (g.units ?? []).flatMap(u => u.missions ?? []).filter(m => m.optional !== true)
   if (all.length > 0) {

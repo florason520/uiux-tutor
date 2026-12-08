@@ -14,6 +14,10 @@
 - 47(Day 10)을 건너뛰고 시작한 학습자(예: React부터 시작)는 범위의 **첫 Next.js 회차**나 마지막 회차에서 배포 ②를 한다.
 - React(Vite) 단계 결과물을 올리고 싶으면 Vercel로 올릴 수 있다(빌드 명령 `npm run build`, 결과 폴더 `dist`). 이것은 선택 미션.
 
+## 2부
+
+2부 배포는 [product-map.md](product-map.md) 배포 단계 step이다: `deploy-first`(첫 배포, 운영용 DB 분리) → (큰) `deploy-ci`(CI·자동 배포·미리보기) → `deploy-rollback`(롤백 연습) → `deploy-server`(Docker·AWS, 건너뜀 가능). 아래 점검표는 2부 배포에도 그대로 넣는다.
+
 ## 배포 전 점검 (모든 배포 — 완료 기준에 넣는다)
 - [ ] 강의 코드(MIT)를 가져다 쓴 저장소에는 강의 저장소의 저작권 고지(`Copyright (c) 2026 joona0306` 와 MIT 허락 문구)가 남아 있다 — `LICENSE` 파일을 함께 두거나 README에 "이 프로젝트는 uiux-frontend-course(MIT)의 코드를 바탕으로 했어요" + 강의 `LICENSE` 링크
 - [ ] 강의 사진(`docs/shared/images/`)을 썼다면 README에 출처를 적었다 — 강의 `docs/shared/images/CREDITS.md` 의 사진가·Unsplash 링크

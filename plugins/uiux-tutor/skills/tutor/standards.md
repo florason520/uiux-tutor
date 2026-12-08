@@ -17,6 +17,22 @@
 - 학습자 프로젝트의 실제 버전은 `package.json` 을 읽어 확인한다. 기준과 다르면 학습자 버전에 맞춰 설명하고, 확인하지 못한 동작은 "확인 못 함"이라고 말한다.
 - 헷갈리면 공식 문서를 먼저 본다: MDN(HTML·CSS·JS), react.dev, nextjs.org/docs, tailwindcss.com/docs, typescriptlang.org.
 
+## 2부 기본 기술 묶음
+
+1부에서 이어지는 Next.js(App Router)·TypeScript를 바탕으로 한다.
+
+| 쓰임 | 기본 | 메모 |
+|---|---|---|
+| DB | Postgres | DB 서비스(호스팅)는 학습자가 고르고 ADR에 적는다 |
+| 결제 | PG사 테스트 환경 | 실제 키·실제 카드 쓰지 않음 |
+| 테스트 | 단위 테스트(Vitest) · 흐름 테스트(Playwright) | Next.js 공식 테스트 안내에 있는 도구 |
+| CI | GitHub Actions | |
+| 배포 | Vercel · 서버는 Docker + AWS | AWS는 건너뜀 가능 |
+| 에러 모니터링 | Sentry 등 | |
+
+- 다른 기술을 쓰고 싶으면 학습자가 까닭을 ADR에 적고 쓴다. 튜터는 그 기술의 공식 문서로 확인하며 돕는다.
+- 2부 도구의 버전은 여기 적지 않는다. 쓸 때 학습자 `package.json` 과 공식 문서로 확인한다.
+
 ## 표기 규칙 (강의와 같은 실무 표기)
 
 | 대상 | 쓰는 표기 | 쓰지 않는 옛 표기 |

@@ -62,3 +62,31 @@ test('사용량을 못 읽어도 진행률은 보인다', async ($, on) => {
 
   expect(seen.at(-1)).toBe('📚 진행률 50% (1/2) · 구역 완성 1/2 · 흐름 완성 0/1')
 })
+
+test('2부면 프로젝트·step·완료 기준·흐름 구현을 띄운다', async ($, on) => {
+  const seen: (string | undefined)[] = []
+  const part2 = {
+    ...PROGRESS,
+    part: 2,
+    product: {
+      kind: 'clone',
+      scale: 'small',
+      step: 'impl-auth',
+      flows: [{ built: true }, { built: false }],
+      dod: { done: 6, total: 17 },
+    },
+  }
+  on('fs.read', () => ({ value: JSON.stringify(part2) }))
+  on('session.usage', () => {
+    throw new Error('no usage')
+  })
+  on('ui.status', (_, e) => {
+    seen.push(e.text)
+    return { value: undefined }
+  })
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+
+  await $.session.start({ cwd: 'C:/x', surface: 'terminal', isInteractive: true })
+
+  expect(seen.at(-1)).toBe('📚 2부 작은 프로젝트(클론) · impl-auth · 완료 기준 6/17 · 흐름 구현 1/2')
+})
