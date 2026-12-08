@@ -1,10 +1,10 @@
 # 1부 재료 표 (course-map)
 
-> 1부(강의 1~79회차)에서 튜터가 회차마다 보는 표예요. 강의 저장소 [joona0306/uiux-frontend-course](https://github.com/joona0306/uiux-frontend-course) 커밋 `a9bd857`(2026-12-08) 기준이에요(README 79개를 끝까지 읽고 폴더를 확인해 만들었어요. 맨 아래 "시작 확인"·"회차별 선수 개념"·"개념 목록"도 같은 커밋의 README로 만들었어요). 강의가 바뀌었으면(진도 파일 `course.commit` 이 다르면) 그 회차 README를 다시 읽고 이 표와 다른 곳은 README를 따른다.
+> 1부(강의 1~79회차)에서 튜터가 회차마다 보는 표예요. 강의 저장소 [joona0306/uiux-frontend-course](https://github.com/joona0306/uiux-frontend-course) 커밋 `b918804`(2026-12-09) 기준이에요(README 79개를 끝까지 읽고 폴더를 확인해 만들었어요. 맨 아래 "시작 확인"·"회차별 선수 개념"·"개념 목록"도 같은 커밋의 README로 만들었어요). 강의가 바뀌었으면(진도 파일 `course.commit` 이 다르면) 그 회차 README를 다시 읽고 이 표와 다른 곳은 README를 따른다.
 
 ## 읽는 법
 
-- **경로**는 강의 폴더(진도 파일 `course.path`) 기준이에요. `README:줄` 은 그 회차 `README.md` 의 줄 번호예요(a9bd857 기준, 바뀌었으면 절 제목으로 찾기).
+- **경로**는 강의 폴더(진도 파일 `course.path`) 기준이에요. `README:줄` 은 그 회차 `README.md` 의 줄 번호예요(b918804 기준, 바뀌었으면 절 제목으로 찾기).
 - 회차 = 미션 3개: **① 따라 치기**(README ✍️ Step) → **② 기본 과제** → **③ 도전 과제**. 유형이 다른 회차는 그 줄에 적었어요.
 - **기준**: ① 은 `examples/`(따라 치기 완성본), ②·③ 은 `solutions/`(정답). 평가 때 학습자 결과와 같은 폭으로 나란히 견줘요.
 - **기본·도전 시작 방식**
@@ -147,7 +147,7 @@
 
 ## 아래 세 표에 대해
 
-강의 README 1~79회차(a9bd857)를 끝까지 읽고, 회차마다 **앞 회차에서 배웠다고 보고 설명 없이 쓰는 개념**과 그 개념을 배운 곳을 모았어요. 튜터는 이 표로 시작할 때(SKILL 5-1의 3번)와 미션을 줄 때(SKILL 5-2) 학습자가 건너뛴 범위의 개념만 확인해요. "강의에 설명 없음"인 개념은 처음 쓰는 회차의 README 힌트와 공식 문서로 짧게 설명해요.
+강의 README 1~79회차(a9bd857, 줄 번호는 b918804와 같음)를 끝까지 읽고, 회차마다 **앞 회차에서 배웠다고 보고 설명 없이 쓰는 개념**과 그 개념을 배운 곳을 모았어요. 튜터는 이 표로 시작할 때(SKILL 5-1의 3번)와 미션을 줄 때(SKILL 5-2) 학습자가 건너뛴 범위의 개념만 확인해요. "강의에 설명 없음"인 개념은 처음 쓰는 회차의 README 힌트와 공식 문서로 짧게 설명해요.
 
 ## 시작 확인 — 없으면 바로 막히는 것
 
@@ -283,7 +283,7 @@
 | html-link | HTML | 링크 `<a href>`, 상대 경로 링크, 갈 곳이 보이는 링크 글자, `target="_blank"`·`rel` | 3 W03 「4. 링크」 README:354~483 | |
 | html-semantic | HTML | 시맨틱 태그 `header`·`nav`·`main`·`section`·`article`·`aside`·`footer`·`small`, 뜻 없는 `div`·`span` | 4 W04 「1. 시맨틱 태그」 README:65~100, 「5. article과 aside」 README:349~406, 「6. 바닥글」 README:410~450 | |
 | html-class-id | HTML | `class` 와 `id` 차이(id는 페이지에 하나), 클래스 여러 개 붙이기 | 4 W04 「3 › class와 id는 무엇이 다를까?」 README:229~237 | 클래스 두 개는 6 W06 「4-2 › Step 9」 README:634~645 |
-| html-anchor-link | HTML | 같은 페이지 `#id` 링크(`href="#top"` ↔ `id="top"`) | 4 W04 「2 › Step 2」 README:138~183 | 71 README:842 는 "W03 링크"라고 하지만 실제는 W04 |
+| html-anchor-link | HTML | 같은 페이지 `#id` 링크(`href="#top"` ↔ `id="top"`) | 4 W04 「2 › Step 2」 README:138~183 | |
 | html-validator | HTML | W3C HTML 검사기(`validator.w3.org/nu/`) | 4 W04 「7 › HTML 검사기 쓰는 법」 README:479~511 | |
 | html-myshop-markup | HTML | MY SHOP 화면 구조와 클래스 이름(`header`·`search`·`filters`·`filter-btn`·`is-active`·`result-count`, 상품 카드 `product-list`/`product-card`/`product-info`…, 빈 결과 문구) | 4 W04 「2~4절」 README:104~310, 10 W10 「4. MY SHOP에 적용하기」 README:606~985 | `filters`·`is-active`·`like-btn` 은 5 W05 도전 과제 README:485 에 처음 나옴 |
 | html-form-label | HTML | `<form>`·`<label for>`↔`id`·`name`, 보내면 주소에 `?name=값` | 5 W05 「1. 폼과 label」 README:68~135 | |
@@ -367,7 +367,7 @@
 | js-destructuring | JS 배열·객체 | 객체·배열 구조 분해, 매개변수 자리 구조 분해 | 33 Day04 「5. 구조 분해」 README:444~551 | |
 | js-spread | JS 배열·객체 | 전개 연산자로 배열·객체 복사·추가, `b = a` 는 같은 객체 | 33 Day04 「6. 전개 연산자」 README:552~647, 34 day04a README:474~502 | |
 | js-array-methods | JS 배열·객체 | `forEach`(번호 `i`)·`map`·`filter`·`find`(못 찾으면 `undefined`)·문자열 `includes`, 이어 쓰기 | 33 Day04 「7. 배열 메서드」 README:648~839 | |
-| js-immutable-update | JS 배열·객체 | 원본을 두고 새 배열로 바꾸기(좋아요 토글 `map` + 전개, `=> ({ … })`), 장바구니 `{ productId, quantity }` | 33 Day04 「8. 모아서 쓰기 — 좋아요 토글」 README:840~919, 34 day04a 「5. 작은 실습 — 장바구니 영수증」 README:513~586 | 64 README:718 은 "Day 03"이라고 하지만 실제는 33 README:907 |
+| js-immutable-update | JS 배열·객체 | 원본을 두고 새 배열로 바꾸기(좋아요 토글 `map` + 전개, `=> ({ … })`), 장바구니 `{ productId, quantity }` | 33 Day04 「8. 모아서 쓰기 — 좋아요 토글」 README:840~919, 34 day04a 「5. 작은 실습 — 장바구니 영수증」 README:513~586 | |
 | js-script-namespace | JS 기초 | 일반 `<script>` 여러 개는 이름 공간을 함께 씀, `data.js` 를 위에 | 34 day04a 「준비하기」 README:66~86 | 그 전에는 30·32·33 도전 과제에서 먼저 봄 |
 | js-dom-select | JS 화면·이벤트 | `querySelector`·`querySelectorAll`·`textContent`, 못 찾으면 `null` → `Cannot read properties of null` | 35 Day05 「2~4절」 README:169~343, 「💥 ②」 README:747~758 | |
 | js-dom-class-style | JS 화면·이벤트 | `classList`(add/remove/toggle/contains)·`style`·`hidden`·`setAttribute` | 35 Day05 「5. classList」·「6. style과 hidden」 README:346~469, 「Step 11」 README:675~697 | |
@@ -390,14 +390,14 @@
 | js-debug | JS 모듈·비동기 | 오류 메시지 읽는 법·`console.table`·Network 패널·중단점 | 42 day08a 「1~4절」 README:81~408 | |
 | js-sort | JS 배열·객체 | `[...배열].sort((a, b) => a.price - b.price)`(원래 배열을 바꿈) | 56 「2. 가격 정렬」 README:191~325 | 41·42·45·55 ③ 에서는 아직 안 배움 — README 힌트·공식 문서로 짧게 |
 | js-number | JS 기초 | `Number()` 로 글자 → 숫자 | 54 day15a 「Step 4」 README:651~790 (README:760) | |
-| js-bracket-access | JS 배열·객체 | 객체 값을 대괄호 `obj[key]` 로 꺼내기 | 52 Day14 README:695, 720 | 59 README:529 는 "Day 05"라고 하지만 실제는 52. 51 ③ 에서는 아직 안 배움(`challenge.md` 에 짧은 설명) |
+| js-bracket-access | JS 배열·객체 | 객체 값을 대괄호 `obj[key]` 로 꺼내기 | 52 Day14 README:695, 720 | 51 ③ 에서는 아직 안 배움(`challenge.md` 에 짧은 설명) |
 | js-array-includes | JS 배열·객체 | 배열에 들어 있나 `includes` | 61 Day20 `exercises/challenge.md:11` | ③ 도전에서만 배움. 60 ② 에서는 아직 안 배움 |
 | js-join | JS 배열·객체 | 배열 `join` | 강의에 설명 없음 | 처음 쓰는 회차 README 힌트·공식 문서로 짧게 |
-| js-destructure-default | JS 배열·객체 | 구조 분해 기본값(`stock = 10`) | 강의에 설명 없음 | 처음 쓰는 회차 README 힌트·공식 문서로 짧게. 45 README 4절 표는 "Day 04 5절"이라 하지만 그 절에 없음 |
+| js-destructure-default | JS 배열·객체 | 구조 분해 기본값(`stock = 10`) | 강의에 설명 없음 | 처음 쓰는 회차 README 힌트·공식 문서로 짧게. 45 README 4절 표에 MDN 링크 |
 | js-findindex | JS 배열·객체 | `findIndex` | 강의에 설명 없음 | 처음 쓰는 회차 README 힌트·공식 문서로 짧게 |
 | js-window-scroll | JS 화면·이벤트 | `window.scrollTo`·`scroll` 이벤트·`window.scrollY` | 강의에 설명 없음 | 처음 쓰는 회차 README 힌트·공식 문서로 짧게 |
 | js-window-location | JS 화면·이벤트 | `window.location.pathname` | 강의에 설명 없음 | 처음 쓰는 회차 README 힌트·공식 문서로 짧게 |
-| js-settimeout | JS 배열·객체 | `setTimeout` + Promise 로 기다리기 | 강의에 설명 없음 | 처음 쓰는 회차 README 힌트·공식 문서로 짧게. 68 README:595 는 "Day 07"이라 하지만 40 README 에 없음 |
+| js-settimeout | JS 배열·객체 | `setTimeout` + Promise 로 기다리기 | 강의에 설명 없음 | 처음 쓰는 회차 README 힌트·공식 문서로 짧게. 68 README:595 에 MDN 링크 |
 | js-set | JS 배열·객체 | `[...new Set(…)]` 로 겹치지 않게 뽑기 | 64 Day22 「Step 13」 README:757, 816 | |
 | tool-terminal | 도구 | VS Code 터미널, `cd`·`..` 로 폴더 이동 | 46 Day09 「준비하기」 README:65~69, 「Step 5 › 💥」 README:396~410 | |
 | git-basic-commit | Git | `git init`·`status`·`add`·`commit`·`log --oneline`·`diff`, 엉뚱한 폴더 init 피하기, `.gitignore` | 46 Day09 「3」 Step 4~9 README:299~692, 「5. .gitignore」 README:693~789, 오류 표 README:897~917 | |
