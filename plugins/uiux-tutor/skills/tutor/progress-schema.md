@@ -11,7 +11,7 @@
   "course": {
     "path": "C:/dev/uiux-frontend-course",
     "source": "git",
-    "commit": "b918804",
+    "commit": "440cef3",
     "checked_at": "2026-12-08"
   },
   "start": {

@@ -1,10 +1,10 @@
 # 1부 재료 표 (course-map)
 
-> 1부(강의 1~79회차)에서 튜터가 회차마다 보는 표예요. 강의 저장소 [joona0306/uiux-frontend-course](https://github.com/joona0306/uiux-frontend-course) 커밋 `b918804`(2026-12-09) 기준이에요(README 79개를 끝까지 읽고 폴더를 확인해 만들었어요. 맨 아래 "시작 확인"·"회차별 선수 개념"·"개념 목록"도 같은 커밋의 README로 만들었어요). 강의가 바뀌었으면(진도 파일 `course.commit` 이 다르면) 그 회차 README를 다시 읽고 이 표와 다른 곳은 README를 따른다.
+> 1부(강의 1~79회차)에서 튜터가 회차마다 보는 표예요. 강의 저장소 [joona0306/uiux-frontend-course](https://github.com/joona0306/uiux-frontend-course) 커밋 `440cef3`(2026-12-09) 기준이에요(README 79개를 끝까지 읽고 폴더를 확인해 만들었어요. 맨 아래 "시작 확인"·"회차별 선수 개념"·"개념 목록"도 같은 커밋의 README로 만들었어요). 강의가 바뀌었으면(진도 파일 `course.commit` 이 다르면) 그 회차 README를 다시 읽고 이 표와 다른 곳은 README를 따른다.
 
 ## 읽는 법
 
-- **경로**는 강의 폴더(진도 파일 `course.path`) 기준이에요. `README:줄` 은 그 회차 `README.md` 의 줄 번호예요(b918804 기준, 바뀌었으면 절 제목으로 찾기).
+- **경로**는 강의 폴더(진도 파일 `course.path`) 기준이에요. `README:줄` 은 그 회차 `README.md` 의 줄 번호예요(440cef3 기준, 바뀌었으면 절 제목으로 찾기).
 - 회차 = 미션 3개: **① 따라 치기**(README ✍️ Step) → **② 기본 과제** → **③ 도전 과제**. 유형이 다른 회차는 그 줄에 적었어요.
 - **기준**: ① 은 `examples/`(따라 치기 완성본), ②·③ 은 `solutions/`(정답). 평가 때 학습자 결과와 같은 폭으로 나란히 견줘요.
 - **기본·도전 시작 방식**
@@ -71,7 +71,7 @@
 | 30 | Day 01 변수 · `day01-variables` | Step 10 · `js-day01` · README:42 | 「나의 프로필 카드 데이터」 README:556 | 「장바구니 계산기」 README:573 | 없음 |
 | 31 | Day 02 조건·반복 · `day02-conditions-loops` | Step 11 · `js-day02` · README:44 | 「쇼핑몰 규칙 만들기」 README:754 | 「구구단 전체 출력하기」 README:771 | 없음 |
 | 32 | Day 03 함수 · `day03-functions` | Step 11 · `js-day03` · README:43 | 「쇼핑몰 계산 함수 만들기」 README:689 | 「주문 영수증 함수」(기본의 `formatPrice`·`getShippingFee` 를 불러 씀) README:705 | `formatPrice` 가 33~41에 다시 나옴 |
-| 33 | Day 04 배열·객체 · `day04-arrays-objects` | Step 16 · `js-day04`(Step 5 상품 데이터는 `examples/main.js` 에서 복사 허용) · README:48 | 「상품 데이터 가공하기」 README:924 | 「상품 카드 앱의 두뇌 미리 만들기」 README:942 | 상품 8개가 34~41로 |
+| 33 | Day 04 배열·객체 · `day04-arrays-objects` | Step 16 · `js-day04`(Step 5 상품 데이터는 `examples/main.js` 에서 복사 허용) · README:48 | 「상품 데이터 가공하기」 README:938 | 「상품 카드 앱의 두뇌 미리 만들기」 README:956 | 상품 8개가 34~41로 |
 | 34 | JS 복습 ① · `day04a-review` | Step 11 · `js-day04a` + `examples/data.js` 복사 · README:50 | 「상품 데이터 가공하기」 README:683 | 「장바구니 함수 세트」 README:700 | 30~33 개념 |
 | 35 | Day 05 DOM · `day05-dom` | Step 12 · `js-day05` + `examples/` 의 `style.css`·`data.js`·`images/` 복사 · README:43 | 「나만의 상품 목록 화면」 README:779 | 「필터 버튼 개수 + 최저가 강조」 README:796 | 카드 함수가 40·41로 |
 | 36 | Day 06 이벤트 · `day06-events` | Step 11 · `js-day06` + `examples/style.css` · README:46 | 「상품 상세 페이지 인터랙션」 README:659 | 「이미지 갤러리 모달」 README:675 | 없음 (51 도전이 이 회차 탭 CSS를 씀) |
@@ -147,7 +147,7 @@
 
 ## 아래 세 표에 대해
 
-강의 README 1~79회차(a9bd857, 줄 번호는 b918804와 같음)를 끝까지 읽고, 회차마다 **앞 회차에서 배웠다고 보고 설명 없이 쓰는 개념**과 그 개념을 배운 곳을 모았어요. 튜터는 이 표로 시작할 때(SKILL 5-1의 3번)와 미션을 줄 때(SKILL 5-2) 학습자가 건너뛴 범위의 개념만 확인해요. "강의에 설명 없음"인 개념은 처음 쓰는 회차의 README 힌트와 공식 문서로 짧게 설명해요.
+강의 README 1~79회차(a9bd857, 줄 번호는 440cef3 에 맞춤)를 끝까지 읽고, 회차마다 **앞 회차에서 배웠다고 보고 설명 없이 쓰는 개념**과 그 개념을 배운 곳을 모았어요. 튜터는 이 표로 시작할 때(SKILL 5-1의 3번)와 미션을 줄 때(SKILL 5-2) 학습자가 건너뛴 범위의 개념만 확인해요. "강의에 설명 없음"인 개념은 처음 쓰는 회차의 README 힌트와 공식 문서로 짧게 설명해요.
 
 ## 시작 확인 — 없으면 바로 막히는 것
 
@@ -364,10 +364,10 @@
 | js-format-price | JS 화면·이벤트 | `formatPrice`(화살표 + 템플릿 + `toLocaleString('ko-KR')`) | 32 Day03 「Step 10. 가격 포맷 함수」 README:613~653 | |
 | js-array | JS 배열·객체 | 배열 인덱스·`length`·`push` | 33 Day04 「1. 배열」 README:87~195 | |
 | js-object | JS 배열·객체 | 객체·점 표기·객체 배열(상품 데이터 모양) | 33 Day04 「2. 객체」·「3. 객체 배열」 README:196~374 | |
-| js-destructuring | JS 배열·객체 | 객체·배열 구조 분해, 매개변수 자리 구조 분해 | 33 Day04 「5. 구조 분해」 README:444~551 | |
-| js-spread | JS 배열·객체 | 전개 연산자로 배열·객체 복사·추가, `b = a` 는 같은 객체 | 33 Day04 「6. 전개 연산자」 README:552~647, 34 day04a README:474~502 | |
-| js-array-methods | JS 배열·객체 | `forEach`(번호 `i`)·`map`·`filter`·`find`(못 찾으면 `undefined`)·문자열 `includes`, 이어 쓰기 | 33 Day04 「7. 배열 메서드」 README:648~839 | |
-| js-immutable-update | JS 배열·객체 | 원본을 두고 새 배열로 바꾸기(좋아요 토글 `map` + 전개, `=> ({ … })`), 장바구니 `{ productId, quantity }` | 33 Day04 「8. 모아서 쓰기 — 좋아요 토글」 README:840~919, 34 day04a 「5. 작은 실습 — 장바구니 영수증」 README:513~586 | |
+| js-destructuring | JS 배열·객체 | 객체·배열 구조 분해, 매개변수 자리 구조 분해 | 33 Day04 「5. 구조 분해」 README:444~565 | |
+| js-spread | JS 배열·객체 | 전개 연산자로 배열·객체 복사·추가, `b = a` 는 같은 객체 | 33 Day04 「6. 전개 연산자」 README:566~661, 34 day04a README:474~502 | |
+| js-array-methods | JS 배열·객체 | `forEach`(번호 `i`)·`map`·`filter`·`find`(못 찾으면 `undefined`)·문자열 `includes`, 이어 쓰기 | 33 Day04 「7. 배열 메서드」 README:662~853 | |
+| js-immutable-update | JS 배열·객체 | 원본을 두고 새 배열로 바꾸기(좋아요 토글 `map` + 전개, `=> ({ … })`), 장바구니 `{ productId, quantity }` | 33 Day04 「8. 모아서 쓰기 — 좋아요 토글」 README:854~933, 34 day04a 「5. 작은 실습 — 장바구니 영수증」 README:513~586 | |
 | js-script-namespace | JS 기초 | 일반 `<script>` 여러 개는 이름 공간을 함께 씀, `data.js` 를 위에 | 34 day04a 「준비하기」 README:66~86 | 그 전에는 30·32·33 도전 과제에서 먼저 봄 |
 | js-dom-select | JS 화면·이벤트 | `querySelector`·`querySelectorAll`·`textContent`, 못 찾으면 `null` → `Cannot read properties of null` | 35 Day05 「2~4절」 README:169~343, 「💥 ②」 README:747~758 | |
 | js-dom-class-style | JS 화면·이벤트 | `classList`(add/remove/toggle/contains)·`style`·`hidden`·`setAttribute` | 35 Day05 「5. classList」·「6. style과 hidden」 README:346~469, 「Step 11」 README:675~697 | |
@@ -393,7 +393,7 @@
 | js-bracket-access | JS 배열·객체 | 객체 값을 대괄호 `obj[key]` 로 꺼내기 | 52 Day14 README:695, 720 | 51 ③ 에서는 아직 안 배움(`challenge.md` 에 짧은 설명) |
 | js-array-includes | JS 배열·객체 | 배열에 들어 있나 `includes` | 61 Day20 `exercises/challenge.md:11` | ③ 도전에서만 배움. 60 ② 에서는 아직 안 배움 |
 | js-join | JS 배열·객체 | 배열 `join` | 강의에 설명 없음 | 처음 쓰는 회차 README 힌트·공식 문서로 짧게 |
-| js-destructure-default | JS 배열·객체 | 구조 분해 기본값(`stock = 10`) | 강의에 설명 없음 | 처음 쓰는 회차 README 힌트·공식 문서로 짧게. 45 README 4절 표에 MDN 링크 |
+| js-destructure-default | JS 배열·객체 | 구조 분해 기본값(`stock = 10`, 매개변수 `({ stock = 0 })`) | 33 Day04 「5. 구조 분해」 💡 README:485~490, 🔧 바꿔보기 README:556~562 | |
 | js-findindex | JS 배열·객체 | `findIndex` | 강의에 설명 없음 | 처음 쓰는 회차 README 힌트·공식 문서로 짧게 |
 | js-window-scroll | JS 화면·이벤트 | `window.scrollTo`·`scroll` 이벤트·`window.scrollY` | 강의에 설명 없음 | 처음 쓰는 회차 README 힌트·공식 문서로 짧게 |
 | js-window-location | JS 화면·이벤트 | `window.location.pathname` | 강의에 설명 없음 | 처음 쓰는 회차 README 힌트·공식 문서로 짧게 |
