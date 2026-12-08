@@ -51,7 +51,7 @@
 
 ## 힌트 재료
 - 1단계: React 공식 문서 "state 구조 선택하기" — https://ko.react.dev/learn/choosing-the-state-structure
-- 정답 확인용(튜터용 — **R15A-1 을 제출한 뒤에만** 보여 줘요): ① `1`(같은 렌더 안의 `count` 는 같은 값) ② `0` 이 화면에 찍힘 ③ 그릴 때 `add()` 가 바로 실행됨(함수에서 state 를 바꾸면 "Too many re-renders") ④ 화면이 안 바뀜(같은 배열이라 React 가 바뀐 줄 모름)
+- 정답 확인용(튜터용 — 학습자가 정답을 달라고 하면 바로 보여 주고, 아니면 R15A-1 을 제출한 뒤 채점에 써요): ① `1`(같은 렌더 안의 `count` 는 같은 값) ② `0` 이 화면에 찍힘 ③ 그릴 때 `add()` 가 바로 실행됨(함수에서 state 를 바꾸면 "Too many re-renders") ④ 화면이 안 바뀜(같은 배열이라 React 가 바뀐 줄 모름)
 - 2단계: 데이터(`items`)는 앱 맨 위 컴포넌트에 한 번만 두고, `Summary`·`List`·`Form` 에는 props 로 내려요. 개수·합계는 `items` 로 매번 계산해요.
 - 3단계 예시(다른 이름·다른 값):
   ```tsx

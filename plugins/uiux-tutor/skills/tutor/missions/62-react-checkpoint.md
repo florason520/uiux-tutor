@@ -1,6 +1,6 @@
 # 62. React 점검 (보충·평가) — 미션 예시
 
-> 점검 회차: 힌트는 1단계까지만
+> 점검 회차: 실력 확인용이에요. 힌트·정답은 다른 회차처럼 학습자가 달라고 하면 바로 줘요
 
 ## 배우기 재료
 - 핵심 개념 (React 단원 종합 복습 — Day 11~Day 19)
@@ -39,8 +39,8 @@
 - RCP-3: 해당 없음 (사양 점검)
 
 ## 힌트 재료
-- 1단계(점검 회차는 여기까지만): 공식 문서 — [스냅샷으로서의 state (React)](https://ko.react.dev/learn/state-as-a-snapshot) · [조건부 렌더링 (React)](https://ko.react.dev/learn/conditional-rendering) · [Fetch 사용하기 (MDN)](https://developer.mozilla.org/ko/docs/Web/API/Fetch_API/Using_Fetch) · [반응형 디자인 (Tailwind)](https://tailwindcss.com/docs/responsive-design)
-- 정답 확인용(튜터용 — **RCP-1 을 제출한 뒤에만** 보여 줘요): 1) `1`(같은 렌더의 `n` 은 0 이라 두 줄 다 `0 + 1`) 2) `0` 이 찍힘 3) `hi` 가 두 번(개발 모드 점검 실행) 4) `TS2367`(숫자와 `string | undefined` 비교, `Number(id)` 필요) 5) 500px 에서 `p-2`(8px), 700px 에서 `p-4`(16px) 6) 오류 없이 빌드되고 스타일만 안 먹음(TS 가 `styles` 이름 오타를 못 잡음)
+- 1단계: 공식 문서 — [스냅샷으로서의 state (React)](https://ko.react.dev/learn/state-as-a-snapshot) · [조건부 렌더링 (React)](https://ko.react.dev/learn/conditional-rendering) · [Fetch 사용하기 (MDN)](https://developer.mozilla.org/ko/docs/Web/API/Fetch_API/Using_Fetch) · [반응형 디자인 (Tailwind)](https://tailwindcss.com/docs/responsive-design)
+- 정답 확인용(튜터용 — 학습자가 정답을 달라고 하면 바로 보여 주고, 아니면 RCP-1 을 제출한 뒤 채점에 써요): 1) `1`(같은 렌더의 `n` 은 0 이라 두 줄 다 `0 + 1`) 2) `0` 이 찍힘 3) `hi` 가 두 번(개발 모드 점검 실행) 4) `TS2367`(숫자와 `string | undefined` 비교, `Number(id)` 필요) 5) 500px 에서 `p-2`(8px), 700px 에서 `p-4`(16px) 6) 오류 없이 빌드되고 스타일만 안 먹음(TS 가 `styles` 이름 오타를 못 잡음)
 
 ## 자주 막히는 곳
 - 앱이 `fetch` 에서 막힘(404) → `items.json` 이 `public/` 안에 없어요

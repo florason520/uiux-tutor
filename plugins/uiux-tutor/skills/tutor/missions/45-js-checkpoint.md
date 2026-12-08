@@ -1,6 +1,6 @@
 # 45. JS 점검 (보충·평가) — 미션 예시
 
-> 점검 회차: 힌트는 1단계까지만
+> 점검 회차: 실력 확인용이에요. 힌트·정답은 다른 회차처럼 학습자가 달라고 하면 바로 줘요
 
 ## 배우기 재료
 - 핵심 개념 (JS 단원 종합 복습 — Day 01~Day 08)
@@ -39,8 +39,8 @@
 - JS45-3: 카드 목록 배치(한 줄 카드 수·카드 안 순서)가 원본과 같음
 
 ## 힌트 재료
-- 1단계(점검 회차는 여기까지만): MDN 문서 — [Array.prototype.filter](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) · [fetch 사용하기](https://developer.mozilla.org/ko/docs/Web/API/Fetch_API/Using_Fetch) · [dialog 요소](https://developer.mozilla.org/ko/docs/Web/HTML/Reference/Elements/dialog)
-- 정답 확인용(튜터용 — **미션을 제출한 뒤에만** 보여 줘요): 1) `532`, `82` 2) `B` 3) `undefined`(`{ }` 를 썼는데 `return` 이 없음) 4) `['b']` 5) `3 2`(`c = a` 는 같은 객체라 `a.n` 도 3, `b` 는 복사본이라 2) 6) `A`, `C` 가 먼저, 버튼을 누를 때마다 `B` 가 한 줄씩 7) `1`, `3`, 그다음 `2`(`await` 아래 줄은 응답이 온 뒤)
+- 1단계: MDN 문서 — [Array.prototype.filter](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) · [fetch 사용하기](https://developer.mozilla.org/ko/docs/Web/API/Fetch_API/Using_Fetch) · [dialog 요소](https://developer.mozilla.org/ko/docs/Web/HTML/Reference/Elements/dialog)
+- 정답 확인용(튜터용 — 학습자가 정답을 달라고 하면 바로 보여 주고, 아니면 제출한 뒤 채점에 써요): 1) `532`, `82` 2) `B` 3) `undefined`(`{ }` 를 썼는데 `return` 이 없음) 4) `['b']` 5) `3 2`(`c = a` 는 같은 객체라 `a.n` 도 3, `b` 는 복사본이라 2) 6) `A`, `C` 가 먼저, 버튼을 누를 때마다 `B` 가 한 줄씩 7) `1`, `3`, 그다음 `2`(`await` 아래 줄은 응답이 온 뒤)
 
 ## 자주 막히는 곳
 - 예상 문제에서 `5 + 3 + '2'` 를 `'532'` 로 적음 → 왼쪽부터 계산해서 `5 + 3` 이 먼저 `8` 이 된 뒤 `'2'` 와 이어져 `'82'`(Day 01)

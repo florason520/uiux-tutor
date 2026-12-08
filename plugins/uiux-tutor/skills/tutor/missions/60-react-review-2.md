@@ -37,7 +37,7 @@
 
 ## 힌트 재료
 - 1단계: React 공식 문서 "Context 로 데이터 깊숙이 전달하기" — https://ko.react.dev/learn/passing-data-deeply-with-context
-- 정답 확인용(튜터용 — **R19A-1 을 제출한 뒤에만** 보여 줘요): ① `/items/3` → 상세, `/items` → 404(번호가 없어서) ② 숫자와 `string | undefined` 를 비교해 `TS2367` ③ 쓴 순서로는 알 수 없어요(Tailwind 가 만든 CSS 에서 나중에 나오는 쪽이 이김) → 충돌하는 class 는 둘 중 하나만 붙여요 ④ 안전하지 않음(완성된 이름이 소스에 없어서 CSS 가 안 만들어짐) ⑤ 1개(띄어쓰기 없이 두 이름이 한 덩어리로 붙어서 CSS 에 없는 class 가 됨)
+- 정답 확인용(튜터용 — 학습자가 정답을 달라고 하면 바로 보여 주고, 아니면 R19A-1 을 제출한 뒤 채점에 써요): ① `/items/3` → 상세, `/items` → 404(번호가 없어서) ② 숫자와 `string | undefined` 를 비교해 `TS2367` ③ 쓴 순서로는 알 수 없어요(Tailwind 가 만든 CSS 에서 나중에 나오는 쪽이 이김) → 충돌하는 class 는 둘 중 하나만 붙여요 ④ 안전하지 않음(완성된 이름이 소스에 없어서 CSS 가 안 만들어짐) ⑤ 1개(띄어쓰기 없이 두 이름이 한 덩어리로 붙어서 CSS 에 없는 class 가 됨)
 - 2단계: 막히면 설치 명령은 `npm i react-router`, `npm install tailwindcss @tailwindcss/vite` 순서로 떠올리고, `vite.config.ts`·`index.css`·`main.tsx` 세 파일에서 각각 무엇을 더했는지 말해 봐요.
 - 3단계 예시(다른 이름·다른 값):
   ```tsx

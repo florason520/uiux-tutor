@@ -1,6 +1,6 @@
 # 21. W21. 웹 기초 점검 — 미션 예시
 
-> 점검 회차: 힌트는 1단계까지만
+> 점검 회차: 실력 확인용이에요. 힌트·정답은 다른 회차처럼 학습자가 달라고 하면 바로 줘요
 
 ## 배우기 재료
 - 핵심 개념 (W01~W20 종합 복습)
@@ -33,8 +33,8 @@
 - W21-3: 1280px 한 줄 카드 수와 카드 안 요소 순서가 원본과 같음
 
 ## 힌트 재료
-- 1단계(점검 회차는 여기까지만): MDN 문서 — [박스 모델](https://developer.mozilla.org/ko/docs/Learn_web_development/Core/Styling_basics/Box_model) · [명시도](https://developer.mozilla.org/ko/docs/Web/CSS/Specificity) · [CSS 그리드 기본 개념](https://developer.mozilla.org/ko/docs/Web/CSS/CSS_grid_layout/Basic_concepts_of_grid_layout)
-- 정답 확인용(튜터용 — **미션을 제출한 뒤에만** 보여 줘요): 1) 기본 324px, border-box 300px 2) 153.33px((500−40)÷3) 3) 200px((410−10)÷2), 5번째는 3번째 줄 첫 칸 4) 700px 1열, 800px 3열 5) green(아이디 `#x p` 가 가장 셈) 6) 400px 은 20px(4vw 가 16px 이라 최소값), 700px 은 28px 7) `<button type="button">`(이동이 아니라 동작) 8) `alt=""` 9) 평소 규칙
+- 1단계: MDN 문서 — [박스 모델](https://developer.mozilla.org/ko/docs/Learn_web_development/Core/Styling_basics/Box_model) · [명시도](https://developer.mozilla.org/ko/docs/Web/CSS/Specificity) · [CSS 그리드 기본 개념](https://developer.mozilla.org/ko/docs/Web/CSS/CSS_grid_layout/Basic_concepts_of_grid_layout)
+- 정답 확인용(튜터용 — 학습자가 정답을 달라고 하면 바로 보여 주고, 아니면 제출한 뒤 채점에 써요): 1) 기본 324px, border-box 300px 2) 153.33px((500−40)÷3) 3) 200px((410−10)÷2), 5번째는 3번째 줄 첫 칸 4) 700px 1열, 800px 3열 5) green(아이디 `#x p` 가 가장 셈) 6) 400px 은 20px(4vw 가 16px 이라 최소값), 700px 은 28px 7) `<button type="button">`(이동이 아니라 동작) 8) `alt=""` 9) 평소 규칙
 
 ## 자주 막히는 곳
 - 계산 문제에서 `box-sizing` 을 빠뜨림 → 기본은 padding·border 가 `width` 밖에 더해짐(W08)
