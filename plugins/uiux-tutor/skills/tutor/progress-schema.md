@@ -94,7 +94,7 @@
   "course": {
     "path": "C:/dev/uiux-frontend-course",
     "source": "git",
-    "commit": "7eb4c46",
+    "commit": "a9bd857",
     "checked_at": "2026-12-08"
   },
   "concept_only": [30, 31, 32, 33, 35, 36, 40],

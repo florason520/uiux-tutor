@@ -1,10 +1,10 @@
 # 강의 모드 재료 표 (course-map)
 
-> 강의 모드(사이트 없이 강의를 그대로 따라가기)에서 튜터가 회차마다 보는 표예요. 강의 저장소 [joona0306/uiux-frontend-course](https://github.com/joona0306/uiux-frontend-course) 커밋 `7eb4c46`(2026-12-08)의 README 79개를 끝까지 읽고 폴더를 확인해 만들었어요. 강의가 바뀌었으면(진도 파일 `course.commit` 이 다르면) 그 회차 README를 다시 읽고 이 표와 다른 곳은 README를 따른다.
+> 강의 모드(사이트 없이 강의를 그대로 따라가기)에서 튜터가 회차마다 보는 표예요. 강의 저장소 [joona0306/uiux-frontend-course](https://github.com/joona0306/uiux-frontend-course) 커밋 `a9bd857`(2026-12-08) 기준이에요(README 79개를 끝까지 읽고 폴더를 확인해 만들었어요). 강의가 바뀌었으면(진도 파일 `course.commit` 이 다르면) 그 회차 README를 다시 읽고 이 표와 다른 곳은 README를 따른다.
 
 ## 읽는 법
 
-- **경로**는 강의 폴더(진도 파일 `course.path`) 기준이에요. `README:줄` 은 그 회차 `README.md` 의 줄 번호예요(7eb4c46 기준, 바뀌었으면 절 제목으로 찾기).
+- **경로**는 강의 폴더(진도 파일 `course.path`) 기준이에요. `README:줄` 은 그 회차 `README.md` 의 줄 번호예요(a9bd857 기준, 바뀌었으면 절 제목으로 찾기).
 - 회차 = 미션 3개: **① 따라 치기**(README ✍️ Step) → **② 기본 과제** → **③ 도전 과제**. 유형이 다른 회차는 그 줄에 적었어요.
 - **기준**: ① 은 `examples/`(따라 치기 완성본), ②·③ 은 `solutions/`(정답). 평가 때 학습자 결과와 같은 폭으로 나란히 견줘요.
 - **기본·도전 시작 방식**
