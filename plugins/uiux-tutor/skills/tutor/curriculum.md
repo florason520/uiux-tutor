@@ -1,5 +1,7 @@
 # 진도표 (uiux-tutor)
 
+> 라이선스: 이 파일은 강의 [uiux-frontend-course](https://github.com/joona0306/uiux-frontend-course)(joona0306) README의 글을 옮긴 것이라 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ko)이에요. 플러그인의 나머지 파일은 MIT예요.
+
 > 강의 자료(UIUX 프론트엔드 과정) 각 회차의 **목표**와 **체크리스트**를 그대로 옮긴 표예요. 튜터는 이 목표로 미션을 만들고, 체크리스트로 완료 기준을 만들어요.
 >
 > 강의 모드에서는 미션과 완료 기준을 강의 README에서 가져와요([course-map.md](course-map.md)). 이 표는 회차 목록·준비 확인 질문·복습 재료로 써요.
