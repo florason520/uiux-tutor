@@ -7,11 +7,11 @@
     {
       "name": "uiux-tutor",
       "source": "./plugins/uiux-tutor",
-      "description": "원하는 사이트를 골라 클론코딩으로 배우는 UIUX 프론트엔드 튜터",
+      "description": "공개 강의를 따라 배우고 고른 서비스를 클론해 배포까지 하는 UIUX 프론트엔드 튜터",
       "author": {
         "name": "uiux-tutor"
       }
     }
   ],
-  "description": "UIUX 프론트엔드 클론코딩 튜터 플러그인"
+  "description": "UIUX 프론트엔드 튜터 플러그인"
 }
