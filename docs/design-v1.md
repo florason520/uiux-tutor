@@ -196,15 +196,15 @@ tumblbug-study 작성자가 14~16주차를 마치고 남긴 말이 튜터가 필
 
 ## 10. 먼저 정리할 것 (튜터를 만들기 전, tumblbug-study 쪽)
 
-| 할 일 | 어디 | 까닭 |
-|---|---|---|
-| 라이선스 정하기 (권장: 코드 MIT, 교재 글 CC BY-NC-SA 4.0) | tumblbug-study | 지금 없음 → 남이 fork해 공부·PR하기 애매 |
-| 결과물이 실제 서비스로 보이는 이름 바꾸기: 2단계 앱 화면 제목 "Buy Me a Coffee" → 가상 이름, 4단계 공개 배포 주소 `tumblbug-study.vercel.app` → 예: `moa-study.vercel.app`(Sentry 프로젝트 이름도) | `projects/02-buy-me-a-coffee-clone/app/layout.js:5`·`app/page.js:10`·교재 1주차 ✅ 문구, `projects/04-tumblbug-mvp/docs/accounts.md:13`·케이스 스터디·`docs/operations.md` | 아래 "실제 서비스 이름" 참고 (앤디 결정) |
-| Figma 예시 파일을 Can view 링크로 공유하고 "Viewers can copy, share, and export" 를 켜 둠 | Figma 공유 설정 | 학습자가 자기 Figma로 복사해 가려면 필요 |
-| 예시 IP `3.34.218.244` 를 문서용 주소로 바꾸기 (예: `203.0.113.10` → `203-0-113-10.sslip.io`) | `projects/04-tumblbug-mvp/.github/workflows/ec2.yml:113`, `deploy/compose.prod.yaml:24`, `docs/aws.md:140`, `load/oversell.js:5`, 루트 `.github/workflows/tumblbug-ec2.yml:120`, 교재 `week16.html` 548·755·921행 | AWS 공식 IP 범위(서울 리전 EC2)와 역방향 DNS(`ec2-3-34-218-244.ap-northeast-2.compute.amazonaws.com`)로 보면 **실제 AWS 서버 주소**다. 예시용 주소 범위(`203.0.113.0/24`, 저장소의 다른 시험 코드가 이미 씀)가 아니다. 지금 다른 사람에게 할당됐을 수 있어, 학습자가 접속하거나 부하 테스트를 보내면 안 됨 |
-| 2단계 토스 테스트 키 안내 바꾸기 | `docs/02-buy-me-a-coffee-clone/tutorial/week2.html` 156~157행 | 아래 "토스 테스트 키" 참고 |
-| 교재 깨진 안내 고치기 | `docs/tumblbug-study-review/` 의 "문제" 절 | 6절 "교재 안의 깨진 안내". 고치기 전까지는 튜터가 그 step에서 알림 |
-| 기준 버전 맞추기 | tumblbug-study는 Next.js 16.3.6, 튜터 standards는 16.4 | 작은 차이 — 튜터는 교재 버전을 따르고 차이만 알림 |
+| 할 일 | 어디 | 까닭 | 상태 |
+|---|---|---|---|
+| 라이선스 정하기 (권장: 코드 MIT, 교재 글 CC BY-NC-SA 4.0) | tumblbug-study | 지금 없음 → 남이 fork해 공부·PR하기 애매 | 끝남 — 코드 MIT, 교재 글 CC BY-NC-SA 4.0 |
+| 결과물이 실제 서비스로 보이는 이름 바꾸기: 2단계 앱 화면 제목 "Buy Me a Coffee" → 가상 이름, 4단계 공개 배포 주소 `tumblbug-study.vercel.app` → 예: `moa-study.vercel.app`(Sentry 프로젝트 이름도) | `projects/02-buy-me-a-coffee-clone/app/layout.js:5`·`app/page.js:10`·교재 1주차 ✅ 문구, `projects/04-tumblbug-mvp/docs/accounts.md:13`·케이스 스터디·`docs/operations.md` | 아래 "실제 서비스 이름" 참고 (앤디 결정) | 2단계 화면 제목 "커피 한 잔"으로 끝남(`coffee-` 태그 9개 다시 찍음). 4단계 배포 주소·Sentry 이름은 앤디가 Vercel·Sentry에서 바꾼 뒤 문서 수정 |
+| Figma 예시 파일을 Can view 링크로 공유하고 "Viewers can copy, share, and export" 를 켜 둠 | Figma 공유 설정 | 학습자가 자기 Figma로 복사해 가려면 필요 | 앤디가 Figma에서 할 일 |
+| 예시 IP `3.34.218.244` 를 문서용 주소로 바꾸기 (예: `203.0.113.10` → `203-0-113-10.sslip.io`) | `projects/04-tumblbug-mvp/.github/workflows/ec2.yml:113`, `deploy/compose.prod.yaml:24`, `docs/aws.md:140`, `load/oversell.js:5`, 루트 `.github/workflows/tumblbug-ec2.yml:120`, 교재 `week16.html` 548·755·921행 | AWS 공식 IP 범위(서울 리전 EC2)와 역방향 DNS(`ec2-3-34-218-244.ap-northeast-2.compute.amazonaws.com`)로 보면 **실제 AWS 서버 주소**다. 예시용 주소 범위(`203.0.113.0/24`, 저장소의 다른 시험 코드가 이미 씀)가 아니다. 지금 다른 사람에게 할당됐을 수 있어, 학습자가 접속하거나 부하 테스트를 보내면 안 됨 | 끝남 — `203.0.113.10`(태그 7개 다시 찍음) |
+| 2단계 토스 테스트 키 안내 바꾸기 | `docs/02-buy-me-a-coffee-clone/tutorial/week2.html` 156~157행 | 아래 "토스 테스트 키" 참고 | 끝남 — 개발자센터에서 받게 안내, 4단계 11주차도 맞춤 |
+| 교재 깨진 안내 고치기 | `docs/tumblbug-study-review/` 의 "문제" 절 | 6절 "교재 안의 깨진 안내". 고치기 전까지는 튜터가 그 step에서 알림 | 교재 글만 고치면 되는 것 끝남. 코드를 돌려 봐야 하는 것(14주차 CD, `ops:*`, 19주차 흐름 테스트, 부하 테스트, 17주차 레이아웃)은 남음. 화면 안내·✅ 없음·교재에 없는 파일은 튜터가 맡음 |
+| 기준 버전 맞추기 | tumblbug-study는 Next.js 16.3.6, 튜터 standards는 16.4 | 작은 차이 — 튜터는 교재 버전을 따르고 차이만 알림 | 튜터가 차이만 알림 |
 
 **실제 서비스 이름** (tumblbug-study 커밋 faf8d59에서 센 것)
 
@@ -226,7 +226,8 @@ tumblbug-study 작성자가 14~16주차를 마치고 남긴 말이 튜터가 필
 
 - 두 키는 토스페이먼츠 공식 GitHub 샘플(`tosspayments/tosspayments-sample`)에 2024-06-19부터 실려 있던 공개 테스트 키다. 클라이언트 키는 공식 Android SDK 샘플(`tosspayments/payment-sdk-android`)에 지금도 있다.
 - 2026-11-17 공식 샘플 커밋 39bc448에서 두 키가 `{WIDGET_CLIENT_KEY}`·`{WIDGET_SECRET_KEY}` 자리 표시로 바뀌었다. 지금 공식 연동 문서(주문서형)도 자리 표시만 보여 주고 "문서에는 시크릿 키를 보여주지 않아요"라고 적는다.
-- 공식 API 키 문서는 "주문서형, 결제창형 연동 키는 토스페이먼츠 전자결제 신청 이후에만 확인할 수 있어요. 신청 전에는 문서에 있는 테스트 키로 결제를 연동해보세요"라고 적고 그 연동 문서를 가리킨다. 그런데 로그인하지 않은 상태의 그 문서에는 키가 없다. 문서끼리 맞지 않는다. 신청 전 학습자가 결제위젯(주문서형)에 쓸 키를 지금 공식 문서에서는 찾지 못했다.
+- 공식 API 키 문서는 "주문서형, 결제창형 연동 키는 토스페이먼츠 전자결제 신청 이후에만 확인할 수 있어요. 신청 전에는 문서에 있는 테스트 키로 결제를 연동해보세요"라고 적고 그 연동 문서를 가리킨다. 그런데 로그인하지 않은 상태의 그 문서에는 키가 없다. 문서끼리 맞지 않는다. 신청 전 학습자가 결제위젯(주문서형)에 쓸 키를 로그인하지 않은 공식 문서에서는 찾지 못했다.
+- tumblbug-study 4단계 작성자 기록(`projects/04-tumblbug-mvp/docs/operations.md`, 2026-09)에는 로그인한 개발자센터 [API 키] 화면에 "문서 예제와 같은 테스트 연동 키예요. 내 키는 전자결제 신청하고 확인할 수 있어요"라는 문구와 공용 키가 보인다고 적혀 있다. 공용 키로 한 결제는 내 상점 결제 내역에 남지 않고 내 웹훅도 부르지 않는다. 2단계 교재는 키 값을 적지 않고 이 화면에서 받게 고쳤다.
 - 튜터는 이 키를 그대로 주지 않고, 그때의 공식 문서로 학습자가 쓸 수 있는 테스트 키를 확인해 안내한다(7절 외부 서비스 안내). 4단계 11주차("개발자센터 → API 키 → 결제위젯 연동 키")도 같다.
 
 ## 11. 만드는 순서
