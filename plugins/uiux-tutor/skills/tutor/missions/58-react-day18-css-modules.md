@@ -37,7 +37,7 @@
 
 ## 힌트 재료
 - 1단계: Vite 공식 문서 "CSS Modules"(Features 페이지) — https://vite.dev/guide/features.html
-  (참고) MDN "class 선택자" — https://developer.mozilla.org/ko/docs/Web/CSS/Reference/Selectors/Class_selectors (CSS Modules 사용법은 강의 Day 18 Step 2~5)
+  (참고) MDN "class 선택자" — https://developer.mozilla.org/ko/docs/Web/CSS/Reference/Selectors/Class_selectors (CSS Modules 사용법은 [강의 Day 18 README](https://github.com/joona0306/uiux-frontend-course/blob/main/04-react-advanced/day18-css-modules/README.md?plain=1#L149) Step 2~5)
 - 2단계: 파일 이름이 `.module.css` 로 끝나야 해요. 컴포넌트 파일 맨 위에서 `styles` 로 가져오고, `className="card"` 를 `className={styles.card}` 로 바꿔요. 조건부는 선택됐을 때만 `styles.active` 를 더해요.
 - 3단계 예시(다른 이름·다른 값):
   ```tsx

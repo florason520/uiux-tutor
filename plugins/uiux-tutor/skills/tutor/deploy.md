@@ -10,6 +10,21 @@
 | 배포 ② | 66. Day 24 Vercel | **Vercel** | Next.js로 옮긴 클론 | Next.js는 빌드가 필요해요. Vercel은 GitHub 저장소와 연결해 push할 때마다 다시 배포해요 |
 | 배포 ③ | 75. R05 개인 실습 | Vercel | 완성한 클론 + README(배포 주소·만든 것·원본과 다른 점) | 포트폴리오로 쓸 결과물 |
 
+### 강의 모드
+
+| 단계 | 회차 | 도구 | 올리는 것 |
+|---|---|---|---|
+| 배포 ① | 47. Day 10 GitHub | GitHub Pages | `js-practice` 저장소 → `https://아이디.github.io/js-practice/js-day08/` (41에서 만든 상품 앱) |
+| 배포 ② | 66. Day 24 | Vercel | `next-portfolio` (61 `my-portfolio` 내용을 옮긴 것) |
+| 배포 ③ | 75. R05 | Vercel | `my-solo` + README(배포 주소·만든 것) |
+| (그 밖) | 72 R02 · 76 R06 · 79 | Vercel | `pro-ready` · 리허설 저장소 · 프로젝트 2 |
+
+강의 모드 점검은 아래 공통 점검에서 "원본" 줄 대신 이것을 본다.
+- [ ] 강의 코드(MIT)를 가져다 쓴 저장소에는 강의 저장소의 저작권 고지(`Copyright (c) 2026 joona0306` 와 MIT 허락 문구)가 남아 있다 — `LICENSE` 파일을 함께 두거나 README에 "이 프로젝트는 uiux-frontend-course(MIT)의 코드를 바탕으로 했어요" + 강의 `LICENSE` 링크
+- [ ] 강의 사진(`docs/shared/images/`)을 썼다면 README에 출처를 적었다 — 강의 `docs/shared/images/CREDITS.md` 의 사진가·Unsplash 링크
+- [ ] 강의 README 글을 통째로 옮겨 붙이지 않았다(README 글은 CC BY-NC-SA 4.0 — 내 README는 내 말로)
+- [ ] 비밀 키·`.env` 가 없고, 375px·PC 폭에서 열어 봤다
+
 - 범위에 Day 10 이 없는 학습자(예: React부터 시작)는, 범위의 **첫 Next.js 회차**나 마지막 회차에서 배포 ②를 한다.
 - React(Vite) 단계 결과물을 올리고 싶으면 Vercel로 올릴 수 있다(빌드 명령 `npm run build`, 결과 폴더 `dist`). 이것은 선택 미션.
 

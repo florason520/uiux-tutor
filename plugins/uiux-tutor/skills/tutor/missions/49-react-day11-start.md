@@ -47,5 +47,5 @@
 
 ## 자주 막히는 곳
 - 화면이 하얗고 "Adjacent JSX elements must be wrapped" → `return` 안의 가장 바깥에 부모가 둘이에요. 하나로 감싸요
-- `npm` 명령이 "스크립트를 실행할 수 없다"로 막힘(Windows) → 실행 정책 때문이에요. 강의 README 의 해당 안내(Day 11 "Windows" 상자)를 따라요
+- `npm` 명령이 "스크립트를 실행할 수 없다"로 막힘(Windows) → 실행 정책 때문이에요. 강의 Day 11 README 의 [Windows 안내](https://github.com/joona0306/uiux-frontend-course/blob/main/03-react-basic/day11-react-start/README.md?plain=1#L182)를 따라요
 - `npm run dev` 가 "Missing script" → 프로젝트 폴더 안이 아니에요. `package.json` 이 있는 폴더로 `cd` 해요

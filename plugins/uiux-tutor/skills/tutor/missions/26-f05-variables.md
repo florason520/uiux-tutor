@@ -44,4 +44,4 @@
 - 모드를 고르는 메뉴가 안 나옴 → 안쪽 레이어에 변수가 하나도 연결되지 않은 프레임이에요(숫자만 직접 넣은 곳). 변수를 한 곳 이상 연결해요
 - 다크 모드에서 혼자 하얀 곳이 남음 → 그 곳은 숫자를 직접 넣은 칸이에요. 변수로 바꿔 연결해요
 - Dev Mode 에 `var(var(--color-primary))` 처럼 두 번 감싸짐 → 코드 표기를 `--color-primary` 로만 넣어요
-- Dark 열을 만들 수 없음 → 강의 자료 기준으로 모드는 Education·유료 플랜 기능이에요. 파일이 해당 팀에 있는지 확인하고, 안 되면 Dark 값을 표로 문서에 적어 제출해요
+- Dark 열을 만들 수 없음 → [강의 F05 README](https://github.com/joona0306/uiux-frontend-course/blob/main/00-figma-ux/f05-variables-styles/README.md?plain=1#L50) 기준으로 모드는 Education·유료 플랜 기능이에요. 파일이 해당 팀에 있는지 확인하고, 안 되면 Dark 값을 표로 문서에 적어 제출해요

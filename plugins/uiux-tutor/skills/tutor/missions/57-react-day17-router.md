@@ -44,7 +44,7 @@
 
 ## 힌트 재료
 - 1단계: React Router 공식 문서 "Routing" — https://reactrouter.com/start/declarative/routing
-  (참고) React 공식 문서 "Context 로 데이터 깊숙이 전달하기" — https://ko.react.dev/learn/passing-data-deeply-with-context (React Router 는 `Routes`·`Route`·`Link`·`NavLink`·`Outlet`·`useParams` 이름으로 강의 Day 17 에서 찾아요)
+  (참고) React 공식 문서 "Context 로 데이터 깊숙이 전달하기" — https://ko.react.dev/learn/passing-data-deeply-with-context (React Router 는 `Routes`·`Route`·`Link`·`NavLink`·`Outlet`·`useParams` 이름으로 [강의 Day 17 README](https://github.com/joona0306/uiux-frontend-course/blob/main/04-react-advanced/day17-router/README.md)에서 찾아요)
 - 2단계: `App.tsx` 에 `<Route element={<Layout />}>` 로 감싼 안쪽에 페이지 Route 들을 둬요. 카드 전체를 `<Link>` 로 감싸고 `to` 에 템플릿 리터럴로 `/items/번호` 주소를 만들어요. 하트 버튼은 `Link` 바깥에 둬요. Context 는 값 정의 파일, Provider 파일, `useCart` 훅을 나눠요.
 - 3단계 예시(다른 이름·다른 값):
   ```tsx

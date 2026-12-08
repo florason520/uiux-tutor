@@ -7,6 +7,8 @@
   "version": 1,
   "started_at": "2026-11-24T10:00:00+09:00",
   "updated_at": "2026-11-24T11:20:00+09:00",
+  "mode": "site",
+  "setting": "solo",
   "site": {
     "url": "https://example.com",
     "name": "가상 이름: 여행 노트",
@@ -80,3 +82,44 @@
 - `range.from`·`to`: curriculum.md 의 회차 번호
 - 진행률 = 모든 `units[].missions[]` 중 `done` 수 ÷ 전체 미션 수
 - 개인정보(이름·연락처), 비밀 키는 넣지 않는다.
+- `mode`: `"site"`(사이트 모드) | `"course"`(강의 모드). 없으면 `"site"` 로 본다(예전 진도 파일).
+- `setting`: `"solo"`(혼자) | `"class"`(강사 수업). 없으면 `"solo"`.
+
+## 강의 모드에서 더하는 것
+
+```json
+{
+  "mode": "course",
+  "setting": "solo",
+  "course": {
+    "path": "C:/dev/uiux-frontend-course",
+    "source": "git",
+    "commit": "7eb4c46",
+    "checked_at": "2026-12-08"
+  },
+  "concept_only": [30, 31, 32, 33, 35, 36, 40],
+  "range": { "from": 49, "to": 62 },
+  "current": { "unit": 55, "mission": "55-②" },
+  "units": [
+    {
+      "no": 55,
+      "title": "Day 16. useEffect와 fetch",
+      "learned": true,
+      "workspace": "C:/dev/react-basic/my-shop",
+      "exercise_workspace": "C:/dev/uiux-frontend-course/04-react-advanced/day16-effect-fetch/exercises",
+      "missions": [
+        { "id": "55-①", "kind": "follow", "title": "README 따라 치기 Step 1~10", "criteria": ["…"], "status": "done" },
+        { "id": "55-②", "kind": "basic", "title": "보지 않고 다시 만들기 + 좋아요 개수", "criteria": ["…"], "status": "doing" },
+        { "id": "55-③", "kind": "challenge", "title": "정렬과 좋아요만 보기", "criteria": ["…"], "status": "todo" }
+      ]
+    }
+  ]
+}
+```
+
+- `course.path`: 학습자 컴퓨터의 강의 폴더. `source`: `"git"` | `"zip"`. `commit`: `git -C <path> rev-parse --short HEAD` 결과(ZIP이면 `"zip"`). `checked_at`: 확인한 날.
+- `concept_only`: React(49)부터 시작하며 진단에서 **짧은 수업으로만** 본 회차 번호. 복습(SKILL 5-10) 재료가 된다. 진행률에는 넣지 않는다.
+- `units[].workspace`: 그 회차 따라 치기 폴더(이어 쓰는 프로젝트면 앞 회차와 같은 경로). `units[].exercise_workspace`: 기본·도전 과제 폴더(강의 `exercises/` 를 그대로 열었으면 그 경로, 복사했으면 복사한 곳).
+- `missions[].kind`: `"follow"`(① 따라 치기) | `"basic"`(② 기본) | `"challenge"`(③ 도전) | `"check"`(점검 문제) | `"card"`(75·76 하루 카드) | `"project"`(78·79 프로젝트 단계).
+- 강의 모드에서는 `site` 가 없다. 77~78에서 사이트를 고르면 `mode` 를 `"site"` 로 바꾸고 `site` 를 만든다. `course` 는 남긴다.
+- 상태 줄(`hooks/status.ts`)은 `site` 가 없으면 구역·흐름 칸 없이 진행률과 사용량만 보여 준다(`concept_only` 는 미션이 아니라서 진행률에 들어가지 않는다).
