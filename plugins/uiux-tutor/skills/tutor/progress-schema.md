@@ -64,7 +64,30 @@
 - `deploys`: 배포한 주소 기록
 - `reviews`: 복습 기록(날짜·주제·점수)
 - `done_at`: 미션을 끝낸 날(복습할 회차 고를 때 씀)
-- `range.from`·`to`: curriculum.md 의 회차 번호
+- `range.from`·`to`: curriculum.md 의 회차 번호. 맞춤 학습 길(`plan`)이면 `plan.units` 의 첫·마지막 회차
+- `plan`: 목표 인터뷰로 짠 맞춤 학습 길(SKILL 5-12, [paths.md](paths.md)). 없으면 회차를 번호 순서대로 한다.
+
+```json
+"plan": {
+  "goal": "영상편집 신입 지원용 포트폴리오를 Next.js로 만들어 배포",
+  "kind": "goal",
+  "path": null,
+  "answers": { "must_have": ["작품 영상 목록", "영상 상세", "연락처"], "knows": "HTML 조금", "time": "하루 2시간 · 3개월", "light": ["HTML", "CSS", "JS"] },
+  "units": [
+    { "no": 4, "depth": "light", "why": "페이지 구조" },
+    { "no": 30, "depth": "concept", "why": "변수" },
+    { "no": 63, "depth": "deep", "why": "포트폴리오 뼈대" }
+  ],
+  "outside": ["<video>·유튜브 영상 넣기 (2부 impl-flow 앞에서)"],
+  "then": { "part": 2, "kind": "own", "scale": "small", "topic": "영상편집 포트폴리오" },
+  "made_at": "2026-12-09"
+}
+```
+
+- `plan.kind`: `"goal"`(목표를 말함) | `"recommend"`(추천 길에서 고름). `path`: 고른 추천 길(`"A"`~`"D"`, 목표형이면 `null`).
+- `plan.units[].depth`: `"deep"`(깊게: 미션 3개) | `"light"`(간단히: ① 만) | `"concept"`(개념만: 짧은 수업, 미션 없음). 빼는 회차는 넣지 않는다. 순서는 이 배열 순서다.
+- `plan.outside`: 강의에 없는 개념과 가르칠 곳. `plan.then`: `plan.units` 를 끝낸 뒤 갈 곳(대개 2부 내 주제 작은 프로젝트).
+- 맞춤 학습 길이면 `start.skipped` 는 연속 범위 대신 **빼기·개념만 회차 번호 배열**(예: `[1, 2, 3, 5, 30]`)로 둔다. 5-2는 이 목록 안 회차에서 배운 개념을 "건너뛴 개념"으로 본다.
 - 진행률 = 모든 `units[].missions[]` 중 `optional` 이 아닌 미션에서 `done` 수 ÷ 전체 수
 - 개인정보(이름·연락처·이메일), 비밀 키는 넣지 않는다.
 
