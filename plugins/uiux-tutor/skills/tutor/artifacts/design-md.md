@@ -55,7 +55,8 @@ components:
 - 본문 글자 대비 4.5:1 이상
 ```
 
-- 절은 빼도 되지만, 있는 절은 이 순서여야 한다: Overview · Colors · Typography · Layout · Elevation & Depth · Shapes · Motion · Voice & Content Strategy · Components · Do's and Don'ts.
+- 절은 빼도 되지만, 있는 절은 이 순서여야 한다(규격의 절 이름): Overview · Colors · Typography · Layout · Elevation & Depth · Shapes · Motion & Micro-interaction · Voice & Content Strategy · Components · Do's and Don'ts. 토큰 참조는 `{colors.primary}`, 상태는 `button-primary-hover` 처럼 따로 된 컴포넌트 항목.
+- YAML 키·절 제목 언어는 [../rules.md](../rules.md) "언어".
 - 값은 Figma 변수와 같아야 한다. 확인하지 못한 값은 지어내지 말고 비워 두고 본문에 "확인 못 함"이라고 적는다.
-- 검사: `npx -p @google/design.md designmd lint DESIGN.md` (Windows는 이 형태를 쓴다 — 규격 README. 실제 실행은 확인 못 함). Tailwind 4 `@theme` 로 내보내기: `npx -p @google/design.md designmd export --format css-tailwind DESIGN.md`.
+- 검사: `npx -p @google/design.md designmd lint DESIGN.md` (Windows도 이 형태 — 규격 README). Tailwind 4 `@theme` 로 내보내기: `npx -p @google/design.md designmd export --format css-tailwind DESIGN.md`.
 - 다른 회사의 DESIGN.md는 대조용으로만 본다([../rules.md](../rules.md)).

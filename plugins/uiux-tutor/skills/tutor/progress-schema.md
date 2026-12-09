@@ -16,9 +16,9 @@
     "made_at": "2026-12-10"
   },
   "foundations": {
-    "checked": ["html-semantic", "css-flex", "react-state"],
+    "checked": ["js-async", "react-state"],
     "lessons": [{ "concept": "react-state", "date": "2026-12-11", "step": "impl-flow" }],
-    "weak": ["서버 입력 검사"]
+    "weak": ["authz-server"]
   },
   "current": 0,
   "projects": [
@@ -27,6 +27,7 @@
       "scale": "small",
       "domain": "marketplace",
       "domains_extra": [],
+      "team": false,
       "name": "가상 이름: 동네 장터",
       "repo": "C:/dev/dongne-market-study",
       "notion": "https://www.notion.so/…",
@@ -68,7 +69,7 @@
         { "id": "deploy-first", "stage": "4 배포", "status": "todo" }
       ],
       "flows": [{ "name": "물건 올리기", "designed": true, "built": true, "tested": false }],
-      "tests": [{ "name": "남의 글 수정·삭제 막기", "passed": true, "date": "2026-12-12" }],
+      "tests": [{ "name": "marketplace-ownership", "passed": true, "date": "2026-12-12" }],
       "deploys": { "preview": false, "production": null, "server": false, "rollback_practiced": false },
       "ops": { "users": 0, "metrics": [], "incidents": [] },
       "dod": { "done": 6, "total": 17, "skipped": [{ "item": "사용성 테스트", "why": "사람 없음" }] },
@@ -92,14 +93,15 @@
   - `kind`: `"clone"`(역설계) | `"own"`(내 주제). `scale`: `"small"` | `"large"`.
   - `domain`: `commerce` · `marketplace` · `booking` · `content` · `b2b-saas` · `fintech` · `realtime-ops` ([domains/](domains/) 파일 이름). `domains_extra`: 두 도메인에 걸칠 때 함께 쓰는 팩(필수 시험만 고른 것).
   - `name`: 화면에 쓰는 가상 이름. `repo`: 저장소 경로(튜터는 읽기만). `notion`: 프로젝트 Notion 팀스페이스(또는 첫 페이지) 링크.
+  - `team`: 팀으로 하면 `true`(정하는 때와 쓰임은 [step-frame.md](step-frame.md) "사람이 필요한 과제").
   - `start`: 시작 step(`at`), 건너뛴 step 이름 목록(`skipped`), 짧게 먼저 만든 앞 산출물(`made`).
   - `stage`·`step`: 지금 단계와 step ID([stages/](stages/)·[domains/](domains/)의 step ID).
   - `artifacts`: 정본 위치. Notion 문서는 링크, 저장소 파일은 저장소 안 경로.
   - `reference`: **클론만**. 원본 주소, 약관 확인 한 줄, 서비스 지도(`pages`·`flows`·`map`). `flows[].steps[].login: true` 는 로그인이 필요한 단계. `status`: `완성` | `덜 됨` | `안 함`, `gaps`: 원본과 다른 점([review.md](review.md) "클론").
   - `steps[]`: 이 프로젝트 계획. `status`: `todo` | `doing` | `done` | `skipped`. `criteria`: step을 줄 때 보여 준 완료 기준 그대로. `learned`: 배우기를 끝냈나. `spec_checked`: 사양 점검을 받았나. `ai_log`: AI 사용 기록 한 줄 요약. 나머지는 이름 그대로.
   - `flows[]`: PRD 핵심 흐름. `designed`(시안), `built`(끝까지 동작), `tested`(흐름 테스트 또는 사용성 테스트).
-  - `tests[]`: 도메인 필수 시험 결과.
-  - `deploys`: `preview`(PR 미리보기), `production`(배포 주소), `server`(서버 배포), `rollback_practiced`.
+  - `tests[]`: 도메인 필수 시험 결과. `name` 은 도메인 팩 "필수 시험"의 ID.
+  - `deploys`: `preview`(PR 미리보기를 켰나, true/false), `production`(배포 주소), `server`(서버 배포), `rollback_practiced`.
   - `ops`: `users`(실제 사용자 수만), `metrics`(`{ "name", "before", "after", "period" }`), `incidents`(장애 회고 링크).
   - `dod`: 완료 기준 `done`/`total`, `skipped`(`{ "item", "why" }`, why = `원하지 않음` · `사람 없음` · `앞에서 건너뜀` · `서비스에 없음`).
 - `reviews`: 복습 기록([learn-more.md](learn-more.md)).
@@ -107,10 +109,11 @@
 
 ## 계산 (매 답변 첫 줄과 상태 줄)
 
-- **완료 기준 수** `dod`: `total` = 계획(`steps`)에 넣은 step들의 `criteria` 줄 수 합. step을 아직 주지 않아 `criteria` 가 없으면 [stages/](stages/)·[domains/](domains/) 그 step 완료 기준 줄 수로 센다. `done` = 그중 ✅ 로 판정된 줄 수. 건너뜀 줄은 `total` 에 두고 `skipped` 로 따로 보여 준다.
+- **완료 기준 수** `dod`: `total` = 계획(`steps`)에 넣은 step들의 `criteria` 줄 수 합. 한 줄 = step 표 완료 기준 칸에서 ` · ` 로 나뉜 항목 하나(괄호 안의 `·` 는 한 항목 안의 목록이라 나누지 않는다). 칸이 `작은: … / 큰: …` 이면 그 프로젝트 규모 쪽만 센다. `(큰)`·`(팀)` 은 바로 뒤 한 항목에만 붙고, 그 프로젝트가 큰·팀일 때만 센다. "기본 점검"·"배포 점검"은 한 줄로 세고, 칸에 이미 있으면 다시 더하지 않는다. 시작 step보다 앞이라 건너뛴 step(`start.skipped`)은 넣지 않는다. step을 아직 주지 않아 `criteria` 가 없으면 [stages/](stages/)·[domains/](domains/) 그 step 완료 기준 줄 수로 센다. `done` = 그중 ✅ 로 판정된 줄 수. 건너뜀 줄은 `total` 에 두고 `skipped` 로 따로 보여 준다.
 - **흐름 구현** = `flows` 중 `built: true` 수 / 전체 수.
 - **구역 완성**(클론) = `reference.map` 중 `완성` 수 / 전체 수.
 - 첫 줄 모양: `📚 작은 프로젝트(클론 · 마켓플레이스) · 3 구현 · 로그인·권한 · 완료 기준 6/17 · 흐름 구현 1/2 · 구역 완성 3/8`
+- 상태 줄은 같은 모양이되 step 이름 자리에 step ID(`impl-auth`)를 보인다(`hooks/status.ts`).
 - 프로젝트가 아직 없으면(시작 인터뷰 중): `📚 시작 인터뷰 중`
 
 ## 1.x 진도 파일 옮기기

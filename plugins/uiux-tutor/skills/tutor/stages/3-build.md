@@ -2,7 +2,8 @@
 
 - **리뷰어**: 시니어 개발자 — 보는 것은 [review.md](../review.md) "리뷰어".
 - 진행 방식(①~⑦)은 [step-frame.md](../step-frame.md), 판정은 [review.md](../review.md). 아래 표 칸의 뜻은 [step-frame.md](../step-frame.md) "stages/ 의 step 표 읽는 법".
-- 모든 구현 step은 **브랜치 → 작업 AI에게 맡기기 → PR → 셀프 리뷰(PR 설명) → (큰: CI) → (팀: 팀원 승인) → 학습자가 합치기**로 한다. 팀 협업 방식은 [tools.md](../tools.md) "협업". 큰 프로젝트에서 여러 일을 동시에 맡기면 일마다 워크트리를 따로 쓴다(`claude -w <이름>` — 공식 모범 사례, https://code.claude.com/docs/en/worktrees). 이때 튜터는 그 워크트리 경로를 받아 읽는다. 튜터가 실행하는 확인 명령과 학습자가 실행할 명령의 구분은 [rules.md](../rules.md) "튜터는 읽기만", 화면이 있는 step은 [review.md](../review.md) "기본 점검".
+- 모든 구현 step은 **브랜치 → 작업 AI에게 맡기기 → PR → 셀프 리뷰(PR 설명) → (큰: CI) → (팀: 팀원 승인) → 학습자가 합치기**로 한다. 팀 협업 방식은 [tools.md](../tools.md) "협업".
+- 튜터가 실행하는 확인 명령과 학습자가 실행할 명령의 구분은 [rules.md](../rules.md) "튜터는 읽기만", 화면이 있는 step은 [review.md](../review.md) "기본 점검".
 - 이 단계의 두 원칙이 모든 step 완료 기준에 들어간다: **원칙 3 서버가 최종 판정한다**(권한·입력 검사는 서버에, 화면에서 온 값·권한을 믿지 않음), **원칙 4 실패를 가정해 만든다**(성공 경우만이 아니라 실패 경우 테스트).
 
 ## 단계 한눈에
@@ -14,7 +15,7 @@
 | `impl-auth` | 로그인·권한 | 작은(로그인·내 것만) · 큰(+ 역할별 권한) |
 | `impl-flow` | 핵심 흐름 구현 | 작은(흐름 1~2개) · 큰(전체 + 상태 화면) |
 | `impl-test` | 단위·흐름 테스트 | 큰 (작은은 선택) |
-| (도메인 step) | 도메인 팩이 더함 | 도메인 파일대로 |
+| (도메인 step) | 도메인 팩이 더함 — 자리는 그 step 표의 "앞 step" | 도메인 파일대로 |
 | `impl-api` | API 규칙·인덱스 | 큰 |
 
 ## 이 단계가 만드는 정본
@@ -34,15 +35,15 @@
 |---|---|
 | 규모 | 작은·큰 |
 | 왜 | 작업 AI는 세션마다 처음부터 시작한다. 따라야 할 PRD·ADR·`DESIGN.md`, 검사 명령, 하면 안 되는 일을 매번 읽을 곳이 없으면 정본과 다른 코드를 만들거나 사람만 해야 할 일에 손댄다. main에 바로 넣으면 확인 안 된 AI 코드가 쌓인다. |
-| 배우기 | Next.js(App Router)·TypeScript 프로젝트, 브랜치·PR로만 main에 합치기, `.gitattributes`(Windows 줄바꿈), `.gitignore` 에 `.env*`. (큰) main 보호 규칙([GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)).<br>**`CLAUDE.md`** = Claude Code가 매 세션 읽는 프로젝트 안내 파일([공식 문서](https://code.claude.com/docs/en/memory)). 코드를 읽어서는 알 수 없는 것만 짧게 쓴다([모범 사례](https://code.claude.com/docs/en/best-practices) "Keep CLAUDE.md short", 공식 문서는 200줄 안쪽을 권함): PRD·ADR의 Notion 링크, "화면은 `DESIGN.md` 를 따를 것", 검사 명령, 금지 사항. `CLAUDE.md` 는 **지시일 뿐 막는 장치가 아니다**(공식 문서: 꼭 막아야 하면 hook) — 그래서 사람만 하는 일은 학습자가 직접 지킨다.<br>**Notion MCP**: 작업 AI가 Notion의 PRD·ADR을 직접 읽게 연결한다([Notion MCP 시작](https://developers.notion.com/guides/mcp/get-started-with-mcp)).<br>대표 서비스는 AI 코드를 사람 관문 뒤에 둔다: Shopify는 사내 AI 에이전트 River가 병합 PR 8개 중 1개를 함께 쓴다([Shopify](https://shopify.engineering/under-the-river)). Figma는 AI의 PR 리뷰를 2주 동안 정밀도 70% 이상을 넘긴 뒤에야 개발자에게 보였다([Figma](https://www.figma.com/blog/how-figma-stays-ahead-of-vulnerabilities-with-agents/)). |
+| 배우기 | Next.js(App Router)·TypeScript 프로젝트, 브랜치·PR로만 main에 합치기, `.gitattributes`(Windows 줄바꿈), `.gitignore` 에 `.env*` 와 `.tutor/`(튜터 진도 파일 — 사람마다 다르므로 저장소에 올리지 않음). (큰) main 보호 규칙([GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)).<br>**`CLAUDE.md`** = 작업 AI가 매 세션 읽는 프로젝트 안내 파일. 무엇을 쓰고 왜 짧게 두는지, 왜 막는 장치가 아닌지는 양식 [artifacts/claude-md.md](../artifacts/claude-md.md).<br>**Notion MCP**: 작업 AI가 Notion의 PRD·ADR을 직접 읽게 연결한다([Notion MCP 시작](https://developers.notion.com/guides/mcp/get-started-with-mcp)).<br>대표 서비스는 AI 코드를 사람 관문 뒤에 둔다: Shopify는 사내 AI 에이전트 River가 병합 PR 8개 중 1개를 함께 쓴다([Shopify](https://shopify.engineering/under-the-river)). Figma는 AI의 PR 리뷰를 2주 동안 정밀도 70% 이상을 넘긴 뒤에야 개발자에게 보였다([Figma](https://www.figma.com/blog/how-figma-stays-ahead-of-vulnerabilities-with-agents/)). |
 | 처음 쓰는 기초 | `next-setup` — Next.js 프로젝트 만들기·App Router — https://nextjs.org/docs/app/getting-started/installation<br>`ts-basics` — TypeScript 기초 — https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html<br>`git-branch-pr` — 브랜치·PR — https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests<br>`git-conflict` — 충돌 풀기(팀일 때) — https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-on-github<br>`claude-md` — `CLAUDE.md` — https://code.claude.com/docs/en/memory<br>`mcp-connect` — Claude Code에 MCP 연결 — https://code.claude.com/docs/en/mcp |
-| 맡길 것 | 프로젝트 뼈대(`create-next-app`)·`.gitignore`·`.gitattributes`·README·`CLAUDE.md` 초안. 사양에 양식 [artifacts/claude-md.md](../artifacts/claude-md.md), PRD·ADR Notion 링크, `DESIGN.md`·`docs/data-model.md` 경로, 금지 사항 = [rules.md](../rules.md) "사람만 하는 일" 목록, "코드를 읽어 알 수 있는 내용(폴더 구조 설명 등)은 넣지 않기", 검사 "`npm run build`·`npm run lint` 를 돌려 출력을 보여 줘"를 넣는다. 앞에서 만든 `DESIGN.md`·`docs/data-model.md` 를 저장소에 넣기. |
+| 맡길 것 | 프로젝트 뼈대(`create-next-app`)·`.gitignore`·`.gitattributes`·README·`CLAUDE.md` 초안. 사양에 양식 [artifacts/claude-md.md](../artifacts/claude-md.md), PRD·ADR Notion 링크, `DESIGN.md`·`docs/data-model.md` 경로, 금지 사항 = [rules.md](../rules.md) "사람만 하는 일" 목록, "코드를 읽어 알 수 있는 내용(폴더 구조 설명 등)은 넣지 않기", 검사 "`npm run build`·`npm run lint` 를 돌려 출력을 보여 줘"를 넣는다. 프로젝트 폴더를 저장소로 만들면 앞에서 만든 `DESIGN.md`·`docs/data-model.md`·`docs/specs/` 가 그대로 들어간다. |
 | 학습자가 할 것 | 저장소 이름·검사 명령·금지 사항 **결정**. `CLAUDE.md` 를 한 줄씩 읽고 코드로 알 수 있는 줄 지우기. 작업 창에서 Notion MCP 연결·로그인. 첫 PR 셀프 리뷰·합치기. |
 | 정본 산출물 | GitHub 저장소, 첫 PR, `CLAUDE.md` — 저장소 (양식 [artifacts/claude-md.md](../artifacts/claude-md.md)) |
-| 완료 기준 | `npm run build`·`npm run lint` 통과 · `.gitignore` 에 `.env*` · `.gitattributes` · README에 프로젝트 한 줄·실행 방법 · `CLAUDE.md` 에 PRD·ADR Notion 링크, `DESIGN.md` 를 따르라는 줄, 검사 명령, 금지 사항([rules.md](../rules.md) "사람만 하는 일") · `DESIGN.md`·`docs/data-model.md` 가 저장소에 있음 · 작업 창에서 Notion MCP로 PRD를 읽을 수 있음 · main에 PR로 합친 기록 1개 이상 · 저장소 이름이 공부용임이 보임 · `CLAUDE.md` 에 브랜치 이름·커밋 메시지 약속 · `docs/specs/` 폴더(첫 사양 — 양식 [artifacts/spec.md](../artifacts/spec.md)) · (큰) `npx tsc --noEmit` 통과, `npm test` 명령 있음 · (팀) 팀원 모두 저장소 쓰기 권한, 첫 PR을 팀원이 승인 |
+| 완료 기준 | `npm run build`·`npm run lint` 통과 · `.gitignore` 에 `.env*`·`.tutor/` · `.gitattributes` · README에 프로젝트 한 줄·실행 방법 · `CLAUDE.md` 에 PRD·ADR Notion 링크, `DESIGN.md` 를 따르라는 줄, 검사 명령, 금지 사항([rules.md](../rules.md) "사람만 하는 일") · `DESIGN.md`·`docs/data-model.md` 가 저장소에 있음 · 작업 창에서 PRD를 읽을 수 있음(Notion MCP, 또는 내보낸 `docs/` 파일 — [tools.md](../tools.md) "Notion") · main에 PR로 합친 기록 1개 이상 · 저장소 이름이 공부용임이 보임 · `CLAUDE.md` 에 브랜치 이름·커밋 메시지 약속 · `docs/specs/` 폴더(첫 사양 — 양식 [artifacts/spec.md](../artifacts/spec.md)) · (큰) `npx tsc --noEmit` 통과, `npm test` 명령 있음 · (큰) `.claude/settings.json` 에서 `.env` 읽기 막음([artifacts/claude-md.md](../artifacts/claude-md.md)) · (팀) 팀원 모두 저장소 쓰기 권한, 첫 PR을 팀원이 승인 |
 | 검증 | 튜터: `npm run build`·`npm run lint`·`git log --oneline`·`gh pr list --state merged`, `CLAUDE.md` 읽기. Notion 연결은 학습자가 작업 창에서 "PRD 제목과 목표 숫자를 읽어 줘"를 시켜 결과를 보여 준다 |
 | 이해 질문 | "main에 바로 push하지 않고 PR로 합치면 무엇을 지킬 수 있나요?" · "`CLAUDE.md` 에 금지 사항을 적었는데도 작업 AI가 그 일을 하려 하면 무엇이 막아 주나요?" |
-| 사람이 할 일 | 저장소 만들기·push·PR 합치기. 작업 창에서 Notion MCP 연결: `claude mcp add --transport http notion https://mcp.notion.com/mcp` 뒤 `/mcp` 에서 Notion 로그인 |
+| 사람이 할 일 | 저장소 만들기·push·PR 합치기. 작업 창에서 Notion MCP 연결([tools.md](../tools.md) "Notion") |
 | 클론이면 | 저장소·README에 원 서비스 이름을 쓰지 않는다([rules.md](../rules.md) "저작권·약관 — 클론") |
 | 앞 step | `plan-data`, `design-system` (`DESIGN.md`) |
 
@@ -70,13 +71,13 @@
 |---|---|
 | 규모 | 작은(로그인 · 내 것만 고치기) · 큰(+ PRD 권한 표대로 역할별 권한) |
 | 왜 | 버튼을 숨겨도 요청은 누구나 보낼 수 있다. 서버가 "로그인했나 · 내 것인가 · 이 역할이 해도 되나"를 판정하지 않으면 남의 데이터를 바꿀 수 있다(원칙 3). |
-| 배우기 | 인증(누구인가)과 인가(무엇을 할 수 있나). 권한 검사는 **서버에서**, 데이터를 바꾸는 모든 곳에서. 화면에서 버튼을 숨기는 것은 검사가 아니다. 대표 서비스: Linear는 팀 삭제·비공개 전환 같은 일을 팀 오너만 하게 역할마다 할 수 있는 일을 나눠 공개한다([Linear 멤버·역할](https://linear.app/docs/members-roles)). 재료: [Next.js 인증](https://nextjs.org/docs/app/guides/authentication), [OWASP 인가](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html). |
+| 배우기 | 인증(누구인가)과 인가(무엇을 할 수 있나). 권한 검사는 **서버에서**, 데이터를 바꾸는 모든 곳과 내 것만 봐야 하는 데이터를 읽는 곳에서(남의 주문 상세를 주소만 바꿔 열 수 있으면 안 된다). 화면에서 버튼을 숨기는 것은 검사가 아니다. 거절할 때 라우트 핸들러는 403(존재를 숨기려면 404)을 돌려주고, 서버 액션은 오류 결과를 돌려준다 — Next.js `forbidden()` 은 실험 기능이라 운영에 권하지 않는다([Next.js forbidden](https://nextjs.org/docs/app/api-reference/functions/forbidden)). 대표 서비스: Linear는 팀 삭제·비공개 전환 같은 일을 팀 오너만 하게 역할마다 할 수 있는 일을 나눠 공개한다([Linear 멤버·역할](https://linear.app/docs/members-roles)). 재료: [Next.js 인증](https://nextjs.org/docs/app/guides/authentication), [OWASP 인가](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html). |
 | 처음 쓰는 기초 | `auth-session` — 쿠키·세션 — https://nextjs.org/docs/app/guides/authentication<br>`next-server-actions` — 서버 액션(서버에서 데이터 바꾸기) — https://nextjs.org/docs/app/getting-started/mutating-data<br>`authz-server` — 서버 권한 검사 — https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html<br>`html-form` — 폼·`label` — https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Your_first_form |
-| 맡길 것 | 로그인 연결, 데이터를 바꾸는 서버 코드마다 소유자(큰: 역할) 검사, **실패 경우 테스트**. 사양에 PRD 권한 표, `data-model.md` 의 소유자 열, 완료 기준 "다른 사람 것 id로 수정·삭제 요청하면 거절(403)", "비밀번호를 직접 저장하지 않기(인증 서비스·검증된 라이브러리)", 검사 "데이터를 바꾸는 서버 코드 목록과 각 검사 위치(파일:줄)를 표로, 실패 경우 테스트 실행 출력"을 넣는다. |
+| 맡길 것 | 로그인 연결, 데이터를 바꾸는 서버 코드마다 소유자(큰: 역할) 검사, **실패 경우 테스트**. 사양에 PRD 권한 표, `data-model.md` 의 소유자 열, 완료 기준 "다른 사람 것 id로 열기·수정·삭제를 요청하면 거절되고 데이터는 그대로", "비밀번호를 직접 저장하지 않기(인증 서비스·검증된 라이브러리)", 검사 "데이터를 바꾸는 서버 코드 목록과 각 검사 위치(파일:줄)를 표로, 실패 경우 테스트 실행 출력"을 넣는다. |
 | 학습자가 할 것 | 인증 방법 **고르기**(ADR). 데이터를 바꾸는 서버 코드를 직접 찾아 AI 표와 대조(빠진 곳 찾기). 시험 계정 2개로 "남의 id로 요청" 실험 — 결과를 먼저 예측하고 해 보기. |
 | 정본 산출물 | PR (셀프 리뷰는 PR 설명) |
-| 완료 기준 | 로그인·로그아웃 동작 · 데이터를 바꾸는 서버 코드(서버 액션·라우트 핸들러) **모두**에 서버 쪽 로그인·소유자 검사 · 남의 데이터 id로 요청하면 거절되는 **실패 경우 테스트** 1개 이상 · 비밀번호를 직접 저장하지 않음 · (큰) PRD 권한 표의 역할마다 허용·거절이 표대로 · 도메인 필수 시험 중 이 step에 걸린 것(그 도메인 파일의 필수 시험) |
-| 검증 | 튜터: 데이터를 바꾸는 서버 코드를 전부 찾아(`'use server'`, `app/**/route.ts`) 검사 위치를 파일:줄 표로 적고, 학습자 화면에서 로그인 흐름을 확인. "남의 id로 요청" 실험은 학습자가 하고 결과를 보여 준다([review.md](../review.md) "예측하고 확인하기") |
+| 완료 기준 | 로그인·로그아웃 동작 · 데이터를 바꾸는 서버 코드(서버 액션·라우트 핸들러) **모두**에 서버 쪽 로그인·소유자 검사 · 내 것만 봐야 하는 데이터(상세·목록)도 서버에서 소유자로 걸러 읽음 · 남의 데이터 id로 요청하면 거절되고 데이터는 그대로인 **실패 경우 테스트** 1개 이상 · 비밀번호를 직접 저장하지 않음 · (큰) PRD 권한 표의 역할마다 허용·거절이 표대로 · 도메인 필수 시험 중 이 step에 걸린 것(그 도메인 파일의 필수 시험) |
+| 검증 | 튜터: 데이터를 바꾸는 서버 코드(`'use server'`, `app/**/route.ts`)와 id로 남의 것을 읽을 수 있는 곳(`app/**/[id]/` 화면·서버 컴포넌트의 읽기 함수)을 전부 찾아 검사 위치를 파일:줄 표로 적고, 학습자 화면에서 로그인 흐름을 확인. "남의 id로 요청" 실험은 학습자가 하고 결과를 보여 준다([review.md](../review.md) "순서" 2의 "예측하고 확인하기") |
 | 이해 질문 | "삭제 버튼을 남에게 안 보이게만 하면 왜 안전하지 않을까요?" · 예측: "다른 계정의 id로 삭제 요청을 보내면 어떻게 될까요?" |
 | 사람이 할 일 | 인증 서비스 가입·설정·키 발급, 시험 계정 2개 만들기 |
 | 클론이면 | 원본에서 로그인이 필요한 단계(`reference.flows[].steps[].login`)와 같은 단계에서 로그인을 요구한다 |
@@ -111,7 +112,7 @@
 | 맡길 것 | 계산·검사 함수 단위 테스트, 핵심 흐름마다 흐름 테스트, 도메인 필수 시험의 자동 테스트. 사양에 "실패 경우(거절·잘못된 입력·남의 것)를 먼저", "테스트를 통과시키려고 테스트를 약하게 고치지 않기", 검사 "`npm test` 출력을 그대로 보여 줘"를 넣는다. |
 | 학습자가 할 것 | 어떤 경우를 시험할지 **결정**. 테스트가 정말 실패할 수 있는지 확인 — 검사 코드를 잠깐 지우고 테스트가 실패하는지 보기. 흐름 테스트 실행. |
 | 정본 산출물 | 테스트 파일, PR |
-| 완료 기준 | `npm test` 통과 · 계산·검사 함수마다 단위 테스트(성공·실패 경우) · 핵심 흐름마다 흐름 테스트 1개 · 권한 거절 테스트 1개 이상 · 도메인 필수 시험 중 자동화할 수 있는 것이 테스트로 있음(그 도메인 파일의 필수 시험) · 검사 코드를 지우면 실패하는 테스트임을 확인한 기록 1개 |
+| 완료 기준 | `npm test` 통과 · 계산·검사 함수마다 단위 테스트(성공·실패 경우) · 핵심 흐름마다 흐름 테스트 1개 · 권한 거절 테스트 1개 이상 · 이미 끝낸 도메인 step의 필수 시험 중 자동화할 수 있는 것이 테스트로 있음 · 검사 코드를 지우면 실패하는 테스트임을 확인한 기록 1개 |
 | 검증 | 튜터: `npm test`(단위만) 실행, 테스트가 실패 경우를 보는지 읽기. 흐름 테스트는 DB를 쓰므로 학습자가 실행하고 결과를 보여 준다 |
 | 이해 질문 | 예측: "검사 함수에서 길이 검사를 지우면 어느 테스트가 실패할까요?" |
 | 사람이 할 일 | 흐름 테스트 실행(개발용 DB) |
@@ -128,7 +129,7 @@
 | 왜 | 경우마다 응답이 제각각이면 화면이 실패를 구별하지 못한다. 요청 수 제한이 없으면 로그인·쓰기 요청을 마구 보낼 수 있고, 인덱스가 없으면 데이터가 늘수록 목록이 느려진다. |
 | 배우기 | 응답 코드(200·201·400·401·403·404·409·429)([MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)), 요청 수 제한, 목록 쿼리 인덱스와 실행 계획([Postgres EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)), [라우트 핸들러](https://nextjs.org/docs/app/getting-started/route-handlers). |
 | 처음 쓰는 기초 | `http-status` — HTTP 응답 코드 — https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status<br>`next-route-handlers` — 라우트 핸들러 — https://nextjs.org/docs/app/getting-started/route-handlers<br>`db-explain` — 인덱스·실행 계획 — https://www.postgresql.org/docs/current/using-explain.html |
-| 맡길 것 | 응답 규칙 표 초안과 코드 맞추기, 요청 수 제한, 인덱스 마이그레이션. 사양에 "경우마다 응답 코드(입력 오류 400, 로그인 안 함 401, 남의 것 403, 없음 404, 중복 409, 너무 많음 429)", 검사 "경우마다 요청을 보내 응답 코드를 표로 보여 줘"를 넣는다. 실행 계획 비교는 학습자가 실행한 결과로. |
+| 맡길 것 | 응답 규칙 표 초안과 코드 맞추기, 요청 수 제한, 인덱스 마이그레이션. 사양에 "경우마다 응답 코드(입력 오류 400, 로그인 안 함 401, 남의 것 403(존재를 숨기기로 했으면 404 — `impl-auth` 에서 정한 대로), 없음 404, 중복 409, 너무 많음 429)", 검사 "경우마다 요청을 보내 응답 코드를 표로 보여 줘"를 넣는다. 실행 계획 비교는 학습자가 실행한 결과로. |
 | 학습자가 할 것 | 응답 규칙 **결정**. 가장 많이 쓰는 목록 쿼리 고르기, `EXPLAIN ANALYZE` 전후 실행·비교. |
 | 정본 산출물 | `docs/api.md`(규칙 표) — 저장소, PR |
 | 완료 기준 | 경우마다 응답 코드가 규칙 표대로 · 로그인·쓰기 API에 요청 수 제한과 429 · 인덱스 전후 실행 계획 비교(방식·시간) 기록 |

@@ -99,7 +99,7 @@ stateDiagram-v2
 | 체험 → 유료 전환율 | 정상 ÷ 체험 끝난 조직 | 해지율 |
 | 결제 실패 뒤 복구율 | 연체 → 정상 ÷ 연체 | 정지 수 |
 
-- Linear·Notion·Slack 원문에서 활성 조직·전환 같은 제품 지표 수치는 찾지 못했다(`b2b-saas.md`). 위 지표는 학습용 제안이다.
+- Linear·Notion·Slack 원문에서 활성 조직·전환 같은 제품 지표 수치는 찾지 못했다. 위 지표는 학습용 제안이다.
 
 ## 학습용으로 대신하는 것
 
@@ -147,7 +147,7 @@ stateDiagram-v2
 | 규모 | 작은(조직·초대·관리자/멤버) · 큰(+ 게스트·프로젝트별 범위·정지) |
 | 왜 | B2B 서비스의 모든 데이터는 조직에 속한다. 멤버십·역할 검사가 한 곳이라도 빠지면 다른 회사 데이터가 샌다 |
 | 배우기 | 조직 ID와 멤버십, 역할표를 판정 함수 하나로, 모든 서버 코드가 그 함수를 거치게, 초대 토큰(고유·만료·한 번만). 재료: [Linear 멤버와 역할](https://linear.app/docs/members-roles), [OWASP 인가](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [Next.js 인증 가이드](https://nextjs.org/docs/app/guides/authentication), [Notion 샤딩 글](https://www.notion.com/blog/sharding-postgres-at-notion)(워크스페이스 ID로 나누는 예) |
-| 처음 쓰는 기초 | `multi-tenant`, `role-check`, `invite-token` |
+| 처음 쓰는 기초 | `multi-tenant`, `role-check`, `invite-token`, `row-level-security`(쓰기로 했으면) |
 | 맡길 것 | 조직 만들기·초대·수락, 멤버십·역할 판정 공통 함수와 표 시험. 사양에 PRD 역할표를 그대로 붙이고 `b2b-tenant`·`b2b-role` 을 완료 기준으로, "화면에서 받은 `org_id` 를 그대로 믿지 말 것"을 하지 말 것에 |
 | 학습자가 할 것 | 역할표·초대 규칙 결정(PRD), 403/404 결정(ADR), 서버 코드 전부의 검사 위치 표를 직접 채워 보기 |
 | 정본 산출물 | PR, `docs/data-model.md`(모든 조직 데이터 표에 `org_id`) |

@@ -125,7 +125,7 @@ sequenceDiagram
 
 ### 3 구현
 - `impl-auth`: `fintech-enumeration` 통과, 계정 단위 로그인 실패 제한, 세션 쿠키 `HttpOnly`·`Secure`·`SameSite`(인증 도구 기본값 확인).
-- 도메인 step `fintech-reauth` → `fintech-money` → `fintech-copy` → (큰) `fintech-status`.
+- 도메인 step `fintech-reauth` → `fintech-money` → `fintech-copy`.
 
 ### 4 배포
 - `deploy-first`: 운영 배포에서 개발용 우회(시험 계정 자동 로그인, 디버그 화면)가 꺼졌는지 확인.
@@ -133,6 +133,7 @@ sequenceDiagram
 - 뱅크샐러드는 앱을 전체의 약 5%에게 먼저 자동 업데이트하고 지표와 특이 고객 문의를 본 뒤 전체 배포한다([뱅크샐러드 배포 글](https://corp.banksalad.com/blog/tech/how-banksalad-safely-deploys-mobile-app/)). 학습자는 미리보기 배포로 같은 생각을 연습한다.
 
 ### 5 운영
+- 도메인 step (큰) `fintech-status` — `ops-monitor` 뒤.
 - `ops-monitor`: 로그인 실패 급증·잠김 급증을 알림으로.
 - `ops-incident`(큰): Monzo처럼 심각도를 정하고 상태 페이지에 알린 뒤 회고한다(`fintech-status`).
 - 토스는 흩어진 핫픽스 기록을 한 틀(버전·증상·원인·원인 종류·고친 것·막을 방법)로 모아 누구나 보게 했다([토스 핫픽스 글](https://toss.tech/article/qa_hotfix)). 운영 일지의 장애 기록 칸에 같은 항목을 쓴다.
@@ -149,7 +150,7 @@ sequenceDiagram
 | 규모 | 작은·큰 |
 | 왜 | 자리를 비운 사이나 훔친 세션으로 비밀번호·이메일이 바뀌면 계정을 통째로 잃는다 |
 | 배우기 | 재인증을 거는 때, 마지막 재인증 시각을 서버에 기록, 권한 바뀔 때 세션 ID 새로 발급, 쿠키 속성. 재료: [OWASP 인증](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), [OWASP 세션 관리](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html), [Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie), [Next.js 인증 가이드](https://nextjs.org/docs/app/guides/authentication) |
-| 처음 쓰는 기초 | `session-cookie`, `reauth`, `fake-timers` |
+| 처음 쓰는 기초 | `session-cookie`, `reauth`, `fake-timers`, `account-enumeration` |
 | 맡길 것 | 재인증 화면·서버 처리, 판정 함수와 시험. 사양에 PRD 민감 행위 목록·유효 시간과 `fintech-reauth` 를 완료 기준으로, "화면에서만 막지 말 것"을 하지 말 것에 |
 | 학습자가 할 것 | 민감 행위 목록·유효 시간 결정(PRD), 쓰는 인증 도구가 세션 ID를 새로 발급하는지 공식 문서로 확인 |
 | 정본 산출물 | PR |
@@ -206,7 +207,7 @@ sequenceDiagram
 | 처음 쓰는 기초 | `incident-severity` |
 | 맡길 것 | 정적 상태 페이지(서비스와 다른 배포), 앱 안 배너 컴포넌트, 장애 회고 양식 채우기 초안 |
 | 학습자가 할 것 | 심각도 기준 결정, 가상 장애 한 번 연습(배너 켜기 → 상태 페이지 갱신 → 복구 → 회고), 재발 방지 1개 실행 |
-| 정본 산출물 | 상태 페이지 주소, 장애 회고(Notion — 양식은 [../artifacts/](../artifacts/)) |
+| 정본 산출물 | 상태 페이지 주소, 장애 회고(Notion — 양식 [../artifacts/incident.md](../artifacts/incident.md)) |
 | 완료 기준 | 상태 페이지가 서비스와 따로 열림 · 앱 배너 켜고 끄기 · 심각도 기준 표 · 가상 장애 회고 1건(타임라인·영향·원인·재발 방지와 그 PR) |
 | 검증 | 튜터: 상태 페이지·배너 화면 열기, 회고 문서 읽기([../review.md](../review.md) 운영 담당) |
 | 이해 질문 | "상태 페이지를 서비스와 같은 서버에 두면 무엇이 문제인가요?" |
@@ -246,8 +247,8 @@ sequenceDiagram
 
 ## 확인하지 못한 것
 
-- 송금 실패 같은 구체 오류 문장, 금액 표시 규칙(쉼표·정렬)을 다룬 회사 원문은 찾지 못했다(`fintech.md`).
+- 송금 실패 같은 구체 오류 문장, 금액 표시 규칙(쉼표·정렬)을 다룬 회사 원문은 찾지 못했다.
 - Stripe 통화 문서의 KRW 최소 금액은 표가 글자로 풀리며 줄이 어긋나 확인 못 함 — 넣지 않았다.
-- 카카오페이 AI 코드 리뷰어 글은 이번에 열리지 않았다(시간 초과). Wise·Revolut 원문도 열리지 않았다(`fintech.md`).
+- 카카오페이 AI 코드 리뷰어 글은 이번에 열리지 않았다. Wise·Revolut 원문도 열리지 않았다.
 - 토스 데이터센터 훈련 글, 뱅크샐러드 DDD 글, Monzo 신뢰성 보고서는 열리는 것만 확인했고 내용은 이번에 원문 대조하지 않았다.
 - 재인증 유효 시간·로그인 실패 제한 횟수의 권장 숫자는 넣지 않았다. 학습자가 PRD에서 정하고 까닭을 ADR에 적는다.

@@ -28,4 +28,13 @@ Claude Code(작업 AI)가 매 세션 읽는 프로젝트 안내 파일. **코드
 ```
 
 - "하지 말 것"은 [../rules.md](../rules.md) "사람만 하는 일"에서 온다.
+- `CLAUDE.md` 는 지시일 뿐이라, 꼭 막아야 하는 것은 설정으로 막는다. 큰 프로젝트는 저장소 `.claude/settings.json` 에 작업 AI가 비밀 값 파일을 못 읽게 둔다(공식 설정 문서의 예, https://code.claude.com/docs/en/settings):
+
+```json
+{
+  "permissions": {
+    "deny": ["Read(./.env)", "Read(./.env.*)"]
+  }
+}
+```
 - 리뷰에서 보는 것: 따를 문서 링크, 검사 명령, 하지 말 것([../review.md](../review.md)).

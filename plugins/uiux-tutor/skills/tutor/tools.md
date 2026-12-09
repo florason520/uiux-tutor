@@ -27,9 +27,10 @@
 | C. 터미널 앱 + 에디터 | 터미널을 이미 쓰는 사람 | Windows는 Windows Terminal 1.25 이상, macOS는 iTerm2 등(설정 없이 여러 줄 입력이 되는 터미널 — https://code.claude.com/docs/en/terminal-config). 코드는 VS Code로 본다 |
 | D. Orca | AI가 바꾼 것을 diff로 한 줄씩 보며 리뷰하고 싶은 사람(큰 프로젝트) | 프로젝트 **워크트리 하나** 안에서 터미널을 둘로 나눔 — https://orca.dev/docs |
 
+  - 여러 일을 동시에 맡길 때(큰 프로젝트)는 작업 AI 창을 일마다 따로 워크트리로 띄운다(`claude -w <이름>`, https://code.claude.com/docs/en/worktrees). 튜터 창은 진도 파일이 있는 프로젝트 폴더에 두고, 리뷰할 때 그 워크트리 경로를 받아 읽는다.
   - Orca는 일마다 새 워크트리를 만드는 게 기본인데, 새 워크트리는 깨끗한 체크아웃이라 `.tutor/` 진도 파일과 `.env` 처럼 git에 없는 파일이 없다(Orca 문서 "Worktrees"). 튜터와 작업 AI는 **같은 워크트리**에서 띄우게 안내한다.
   - 확인 못 함: 튜터 플러그인과 상태 줄이 B·C·D에서 실제로 도는지(직접 띄워 보지 않음), VS Code Claude 패널에서 상태 줄이 보이는지. 학습자가 안 된다고 하면 A의 터미널 방식으로 안내한다.
-- 작업 AI가 매번 읽는 `CLAUDE.md` 는 학습자가 저장소에 둔다(양식 [artifacts/claude-md.md](artifacts/claude-md.md)). 코드를 읽어서는 알 수 없는 것만 짧게 적는다.
+- 작업 AI가 매번 읽는 `CLAUDE.md` 는 학습자가 저장소에 둔다(양식 [artifacts/claude-md.md](artifacts/claude-md.md)).
 
 ## Notion
 

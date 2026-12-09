@@ -81,7 +81,7 @@ stateDiagram-v2
 
 ### realtime-render — 많은 갱신에도 화면이 멈추지 않음
 
-- **무엇을**: 기기 수백 대가 초당 여러 번 바뀌어도 스크롤·클릭이 끊기지 않는다. 기준: 측정하는 동안 50ms 넘는 긴 작업이 거의 없고, 클릭에 대한 INP가 200ms 이하.
+- **무엇을**: 기기 수백 대가 초당 여러 번 바뀌어도 스크롤·클릭이 끊기지 않는다. 기준: 측정하는 동안 클릭에 대한 INP가 200ms 이하. 50ms 넘는 긴 작업은 느린 까닭을 찾는 데 쓴다.
 - **왜**: 원칙 5(목표 숫자). MDN은 화면 스레드를 50ms 이상 붙잡는 작업을 긴 작업이라 하고 입력 지연·끊기는 스크롤의 원인으로 든다([PerformanceLongTaskTiming](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceLongTaskTiming)). web.dev는 INP 200ms 이하를 좋음, 500ms 넘으면 나쁨으로 둔다([INP](https://web.dev/articles/inp)). BROS는 화면에 보이는 행만 그리기가 성능에 가장 큰 도움이 됐다고 적었다([BROS 글](https://techblog.woowahan.com/2547/)).
 - **어떻게**: 학습자가 직접 실행.
   1. 예측을 먼저 말한다.
@@ -135,7 +135,7 @@ stateDiagram-v2
 - `impl-auth`: 운영자 역할, 명령 권한 역할.
 
 ### 4 배포
-- `deploy-server`: Vercel 함수는 최대 실행 시간이 있다(Hobby 300초 — [Vercel 함수 제한](https://vercel.com/docs/functions/limitations)). 스트리밍 연결은 그 안에서 끊기므로 다시 연결이 필수다. 가짜 데이터 발생기처럼 계속 도는 것은 학습자 컴퓨터나 별도 서버에서 돌리는 것을 제안한다(요금 조건은 그때 공식 문서로 — [../rules.md](../rules.md) 비용).
+- `deploy-first`: Vercel 함수는 최대 실행 시간이 있다(Hobby 300초 — [Vercel 함수 제한](https://vercel.com/docs/functions/limitations)). 스트리밍 연결은 그 안에서 끊기므로 다시 연결이 필수다. 가짜 데이터 발생기처럼 계속 도는 것은 학습자 컴퓨터나 별도 서버에서 돌리는 것을 제안한다(요금 조건은 그때 공식 문서로 — [../rules.md](../rules.md) 비용).
 
 ### 5 운영
 - `ops-monitor`: 끊김 시간·알림 수를 매일 운영 일지에.

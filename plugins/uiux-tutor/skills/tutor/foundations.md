@@ -25,7 +25,7 @@
 
 ## 개념 ID
 
-- 짧은 영어 kebab-case: `영역-개념`. 예: `html-semantic`, `css-flex`, `css-grid`, `js-array-methods`, `js-async`, `react-state`, `react-effect`, `next-server-action`, `next-metadata`, `db-transaction`, `db-index`, `auth-session`, `http-status`, `sse`.
+- 짧은 영어 kebab-case: `영역-개념`. 예: `js-async`, `react-state`, `next-server-actions`, `next-metadata`, `db-transaction`, `auth-session`, `authz-server`, `http-status`, `sse`.
 - 개념 목록은 따로 두지 않는다. 각 step 표의 "처음 쓰는 기초" 칸과 도메인 팩의 "새로 필요한 기초" 절이 목록이다(ID — 한국어 이름 — 링크). 링크는 공식 문서가 먼저이고, 공식 문서가 없는 설계 개념(상태 기계·이벤트 순서 등)은 대표 서비스의 원문 글을 쓴다. 같은 ID가 팩마다 다른 링크(예: `idempotency` — 토스페이먼츠 / Stripe)를 가리키면 학습자 프로젝트가 쓰는 도구의 문서를 쓴다.
 - 1.x에서 옮겨 온 옛 개념 ID(강의 개념 ID)도 `checked` 에 그대로 두고, 같은 뜻의 새 ID가 나오면 확인된 것으로 본다.
 

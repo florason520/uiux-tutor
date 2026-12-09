@@ -54,8 +54,6 @@ stateDiagram-v2
 
 ## 필수 시험
 
-시험 결과는 진도 파일 `tests[]` 에 아래 이름으로 남긴다. 판정은 [../review.md](../review.md) "도메인 필수 시험".
-
 ### commerce-amount — 결제 금액을 바꿔 보내면 거절
 
 - **무엇을**: 브라우저에서 결제 금액(`amount`)을 바꿔 승인 요청을 보내면 서버가 거절하고 주문 상태가 그대로다.
@@ -154,7 +152,7 @@ stateDiagram-v2
 | 규모 | 작은(결제가 PRD 핵심 흐름일 때) · 큰 |
 | 왜 | 결제는 화면에서 끝나지 않는다. 서버가 금액을 확인하고 승인해야 하고, 결과가 웹훅으로 늦게 오거나 두 번 온다 |
 | 배우기 | 결제 흐름(주문 저장 → 결제창 → 성공 주소로 돌아옴 → 서버가 금액 비교 → 승인 API → 결과), 시크릿 키는 서버에만, 웹훅 재전송·서명·재확인, 멱등성 키. 재료: [결제 흐름](https://docs.tosspayments.com/guides/v2/get-started/payment-flow), [결제위젯 연동](https://docs.tosspayments.com/guides/v2/payment-widget/integration), [웹훅 연결](https://docs.tosspayments.com/guides/v2/webhook), [멱등키](https://docs.tosspayments.com/reference/using-api/idempotency-key), [Shopify 결제 글](https://shopify.engineering/building-resilient-payment-systems) |
-| 처음 쓰는 기초 | `payment-flow`, `idempotency`, `webhook-signature`, `server-only-secret` (아래 "새로 필요한 기초") |
+| 처음 쓰는 기초 | `payment-flow`, `idempotency`, `webhook-signature`, `hmac`, `server-only-secret` (아래 "새로 필요한 기초") |
 | 맡길 것 | 결제위젯 붙이기, 승인 라우트, 웹훅 라우트, 각 함수의 단위 시험. 사양에 "금액은 `orders` 에 저장한 값과 비교, 다르면 승인하지 않음", "같은 `order_id` 두 번이면 첫 결과를 돌려줌", "서명 실패·5분 넘은 웹훅은 처리하지 않음"을 완료 기준으로 |
 | 학습자가 할 것 | 결제 상태 전이 결정(ADR), 작업 AI의 금액 비교·서명 검증 코드를 한 줄씩 읽기, 필수 시험 3개 실행 |
 | 정본 산출물 | PR(셀프 리뷰는 PR 설명), 저장소 `docs/data-model.md` 의 결제 상태 전이도 |
@@ -231,4 +229,4 @@ stateDiagram-v2
 - 토스페이먼츠 웹훅 서명의 계산 방법("웹훅 헤더" 절)은 읽지 않았다. 학습자가 구현할 때 그 절을 직접 연다.
 - 토스페이먼츠 **테스트 환경**에서도 웹훅이 서명 헤더와 함께 오는지는 확인 못 함.
 - 오늘의집 글의 숫자, Amazon·Shopify BFCM 글의 숫자는 원문 대조를 하지 않아 이 팩에 넣지 않았다.
-- 무신사·29CM·쿠팡 기술 블로그는 열리지 않았다(`ecommerce.md`). 대표 서비스 예로 이름만 든다.
+- 무신사·29CM·쿠팡 기술 블로그는 열리지 않았다. 대표 서비스 예로 이름만 든다.
