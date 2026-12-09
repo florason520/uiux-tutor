@@ -16,6 +16,7 @@
 | 데이터 모델·상태 전이도 | 저장소 `docs/data-model.md` | [data-model.md](data-model.md) |
 | `DESIGN.md` | 저장소 맨 위 | [design-md.md](design-md.md) |
 | `CLAUDE.md` | 저장소 맨 위 | [claude-md.md](claude-md.md) |
+| 사양 (작업 AI에게 맡길 일) | 저장소 `docs/specs/<step-id>.md` | [spec.md](spec.md) |
 | PR 셀프 리뷰 + AI 사용 기록 | PR 설명 | [pr-review.md](pr-review.md) |
 
 - 왜 나누나: 사람이 쓰고 고치고 함께 검토하는 문서는 Notion, 작업 AI가 코드를 만들 때마다 읽는 파일은 코드 옆 저장소, 코드 변경 설명은 그 변경과 한 묶음인 PR.

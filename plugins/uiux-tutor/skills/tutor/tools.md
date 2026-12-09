@@ -17,7 +17,18 @@
 
 ## 작업 AI 창 (Claude Code)
 
-- 튜터 창과 나눈다([SKILL.md](SKILL.md) 1절). 학습자가 같은 프로젝트 폴더에서 Claude Code를 하나 더 연다.
+- 튜터 창과 나눈다([SKILL.md](SKILL.md) 1절). 학습자가 같은 프로젝트 폴더에서 Claude Code를 하나 더 연다. 맡기는 방법(사양 파일, step마다 새로 시작)은 [step-frame.md](step-frame.md) ③.
+- **두 창을 띄울 곳** — 어느 것이든 튜터 쪽은 같다(같은 플러그인·같은 진도 파일). 학습자가 고른다.
+
+| 조합 | 맞는 사람 | 두 창 |
+|---|---|---|
+| A. VS Code (기본) | 코드를 보며 일하는 기본 실무 모습을 익히고 싶은 사람 | VS Code 터미널 두 개(또는 Claude 패널 탭 두 개) |
+| B. Claude 데스크톱 앱 | 터미널이 처음인 사람 | 세션 두 개를 나란히 보기(Split view) — https://code.claude.com/docs/en/desktop |
+| C. 터미널 앱 + 에디터 | 터미널을 이미 쓰는 사람 | Windows는 Windows Terminal 1.25 이상, macOS는 iTerm2 등(설정 없이 여러 줄 입력이 되는 터미널 — https://code.claude.com/docs/en/terminal-config). 코드는 VS Code로 본다 |
+| D. Orca | AI가 바꾼 것을 diff로 한 줄씩 보며 리뷰하고 싶은 사람(큰 프로젝트) | 프로젝트 **워크트리 하나** 안에서 터미널을 둘로 나눔 — https://orca.dev/docs |
+
+  - Orca는 일마다 새 워크트리를 만드는 게 기본인데, 새 워크트리는 깨끗한 체크아웃이라 `.tutor/` 진도 파일과 `.env` 처럼 git에 없는 파일이 없다(Orca 문서 "Worktrees"). 튜터와 작업 AI는 **같은 워크트리**에서 띄우게 안내한다.
+  - 확인 못 함: 튜터 플러그인과 상태 줄이 B·C·D에서 실제로 도는지(직접 띄워 보지 않음), VS Code Claude 패널에서 상태 줄이 보이는지. 학습자가 안 된다고 하면 A의 터미널 방식으로 안내한다.
 - 작업 AI가 매번 읽는 `CLAUDE.md` 는 학습자가 저장소에 둔다(양식 [artifacts/claude-md.md](artifacts/claude-md.md)). 코드를 읽어서는 알 수 없는 것만 짧게 적는다.
 
 ## Notion
@@ -39,10 +50,10 @@ claude mcp add --transport http notion https://mcp.notion.com/mcp
 
 | 누구와 | Notion에서 | 다른 도구 |
 |---|---|---|
-| 팀원(기획·디자인·개발) | 프로젝트 팀스페이스 하나에 PRD·ADR·회의록·작업 보드. 검토는 댓글·@멘션·편집 제안으로 | 코드 검토는 GitHub PR, 디자인 검토는 Figma 댓글. 서로 링크로 잇는다 |
+| 팀원(기획·디자인·개발) | 프로젝트 팀스페이스 하나에 PRD·ADR·회의록·작업 보드. 검토는 댓글·@멘션·편집 제안으로. **일 나누기는 작업 보드 하나에서**: 카드마다 담당·기한, 카드에 PR 링크 | GitHub: 한 저장소에 각자 브랜치 → PR(설명에 카드 링크) → **팀원 승인 1명 이상** 뒤 합치기. main 보호 규칙에서 승인 리뷰를 요구할 수 있다(https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches). 할 일이 두 곳에 생기지 않게 GitHub Issues는 쓰지 않는다. 디자인 검토는 Figma 댓글. 서로 링크로 잇는다 |
 | 강사·멘토 | 외부 게스트로 초대해 댓글로 리뷰 | — |
 | 인터뷰·테스트 참여자 | 결과 정리는 비공개 공간에([rules.md](rules.md) "개인정보") | — |
-| 작업 AI | Notion MCP로 읽는다. 문서를 바꿀 때는 편집 제안·댓글로만 하고 사람이 승인 | — |
+| 작업 AI | Notion MCP로 읽는다. 문서를 바꿀 때는 편집 제안·댓글로만 하고 사람이 승인 | 브랜치 이름·커밋 메시지는 `CLAUDE.md` 약속대로. 합치기는 사람이 한다 |
 | 튜터 | 문서와 댓글을 읽어 리뷰에 반영(기준은 [review.md](review.md) "협업 리뷰 기준") | — |
 
 - Notion MCP는 댓글·편집 제안·변경 추적을 다룰 수 있다(https://developers.notion.com/guides/mcp/mcp-supported-tools).

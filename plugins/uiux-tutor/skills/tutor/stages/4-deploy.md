@@ -51,9 +51,9 @@
 | 배우기 | CI(PR마다 자동 검사), 검사 통과해야 합치기(main 보호), PR 미리보기 배포. Slack은 테스트를 합치기 전(가장 중요한 것) · 합친 뒤 · 주기 회귀로 나눠 돌린다([Slack CI/CD](https://slack.engineering/balancing-safety-and-velocity-in-ci-cd-at-slack/)). 재료: [GitHub Actions Node.js](https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs), [Vercel 배포 환경](https://vercel.com/docs/deployments/environments), [main 보호](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches). |
 | 처음 쓰는 기초 | `ci-actions` — GitHub Actions — https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs<br>`branch-protection` — main 보호 규칙 — https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches<br>`deploy-preview` — 미리보기 배포 — https://vercel.com/docs/deployments/environments |
 | 맡길 것 | `.github/workflows/ci.yml` — 사양에 `CLAUDE.md` 의 검사 명령(lint·타입 검사·단위 테스트·빌드, 흐름 테스트), "비밀 값은 저장소 시크릿 **이름**만", 검사 "일부러 타입 오류를 넣은 시험 PR에서 CI가 실패하는 것을 보여 줘"를 넣는다. |
-| 학습자가 할 것 | main 보호 규칙에 필수 검사 지정. 시험 PR로 CI가 정말 막는지 확인. 미리보기 주소 열어 보기. |
+| 학습자가 할 것 | main 보호 규칙에 필수 검사 지정(팀이면 승인 리뷰 1개 이상도). 시험 PR로 CI가 정말 막는지 확인. 미리보기 주소 열어 보기. |
 | 정본 산출물 | `.github/workflows/ci.yml` — 저장소, PR |
-| 완료 기준 | 모든 PR에서 CI가 돈다(lint·타입 검사·단위 테스트·흐름 테스트·빌드) · 최근 PR CI 모두 통과 · main 보호: 검사 실패면 합치기 안 됨(시험 PR로 확인) · PR마다 미리보기 주소 · 배포 점검([review.md](../review.md)) |
+| 완료 기준 | 모든 PR에서 CI가 돈다(lint·타입 검사·단위 테스트·흐름 테스트·빌드) · 최근 PR CI 모두 통과 · main 보호: 검사 실패면 합치기 안 됨(시험 PR로 확인) · (팀) 승인 없는 PR은 합치기 안 됨 · PR마다 미리보기 주소 · 배포 점검([review.md](../review.md)) |
 | 검증 | 튜터: `gh run list`·`gh pr view --json statusCheckRollup`·워크플로 파일 읽기, 미리보기 주소 열기 |
 | 이해 질문 | 예측: "타입 오류가 있는 PR을 올리면 무슨 일이 생기나요?" |
 | 사람이 할 일 | 저장소 설정(보호 규칙·시크릿 등록) |
