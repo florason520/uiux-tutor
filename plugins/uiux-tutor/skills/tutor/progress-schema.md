@@ -20,6 +20,7 @@
   "project_dir": "travel-note-clone",
   "docs": {
     "prd": "docs/PRD.md",
+    "ia": "docs/IA.md",
     "spec": "docs/feature-spec.md",
     "design": "DESIGN.md",
     "compare": "docs/clone-compare.md"
