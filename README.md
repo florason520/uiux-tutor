@@ -400,3 +400,20 @@ plugins/uiux-tutor/
 
 튜터가 학습자 폴더에 쓰는 파일은 `.tutor/progress.json`(1.x에서 옮길 때 `progress.v1.json`)과 `notes/`(정리를 부탁했을 때)뿐이에요. 고친 뒤에는 `plugin.json` 의 `version` 을 올려야 사용자가 업데이트로 받아요.
 </details>
+
+<details>
+<summary>참고한 도메인과 대표 서비스</summary>
+
+| 도메인 | 대표 서비스 예 (국내 / 해외) | 근거로 쓴 원문 |
+|---|---|---|
+| [이커머스](plugins/uiux-tutor/skills/tutor/domains/commerce.md) | 컬리, 오늘의집, 무신사 / Shopify, Amazon | 토스페이먼츠 결제·웹훅·멱등키 문서, 컬리 기술 블로그(분산 락, 쿠폰·가격 변동, 주문 모니터링), Shopify(결제 시스템, 블랙프라이데이 준비), Amazon 단계 배포·자동 롤백, Etsy 회고 안내서, 오늘의집 지표·실험 |
+| [마켓플레이스](plugins/uiux-tutor/skills/tutor/domains/marketplace.md) | 당근, 번개장터 / Mercari, Vinted, eBay | 당근 채용 블로그(신뢰·안전팀, 채팅팀, 실험 문화, 보안팀), Mercari(사기 대응, 신뢰·안전 플랫폼), Vinted 하루 수백 번 배포, Pinterest 집행 방식 |
+| [예약·선착순](plugins/uiux-tutor/skills/tutor/domains/booking.md) | 배민 쿠폰 선착순, 텀블벅, 와디즈, NOL 티켓 / Ticketmaster, Airbnb, Booking.com, Kickstarter | 우아한형제들 기술 블로그 4편(분산락, 프로모션 동시성, 자동 승인, 에이전틱 코딩), Ticketmaster 대기열 안내, Airbnb Skipper, Kickstarter·텀블벅 결제 안내 |
+| [콘텐츠·커뮤니티](plugins/uiux-tutor/skills/tutor/domains/content.md) | 네이버 뉴스 댓글(클린봇), 다음·카카오 뉴스 댓글 / YouTube, Pinterest, Discord | YouTube(정책, 집행 FAQ, 추천), Pinterest(집행 방식, 투명성 보고서), 카카오(댓글 개편, 세이프봇), 네이버 클린봇, Discord(알림 설계, 모더레이션) |
+| [B2B SaaS](plugins/uiux-tutor/skills/tutor/domains/b2b-saas.md) | 채널톡, 토스페이먼츠 자동결제 구독 서비스 / Linear, Notion, Slack, Figma | Linear(역할, 방법론), Stripe(구독·웹훅·시간 가속 시험·멱등성), 토스페이먼츠 자동결제, Notion 샤딩, Slack(장애 회고, CI/CD), Figma AI 보안 리뷰, GitHub Primer, Atlassian 접근성 |
+| [핀테크](plugins/uiux-tutor/skills/tutor/domains/fintech.md) | 토스, 뱅크샐러드, 카카오페이 / Monzo, Stripe, Wise | OWASP 치트시트 3개(인증, 세션, 거래 승인), Stripe(통화, 멱등성), 토스(약관 화면, UX 라이팅, 핫픽스, 데이터센터 차단 훈련), 뱅크샐러드(단계 배포, AI 시대 DDD), Monzo(장애 대응, 장애 회고, 신뢰성 보고서) |
+| [실시간 관제](plugins/uiux-tutor/skills/tutor/domains/realtime-ops.md) | 배민 배달 로봇 관제·주문 중계, 네이버 ARC 로봇 관제, 카카오 T 배차 / Waymo 원격 지원, Starship, Foxglove·Formant | 배민 기술 블로그(주문 중계, 로봇 상태 전이), 네이버 ARC 콘솔 안내, Waymo 원격 지원 글 2편, 카카오모빌리티 배차, Starship, Foxglove, Formant, Vercel 함수 제한·WebSocket 안내 |
+
+- 원문 링크는 도메인 이름을 누르면 나오는 파일 맨 아래 "대표 서비스 원문" 절에 있어요.
+- 무신사·29CM·쿠팡 기술 블로그는 열리지 않아 서비스 이름만 들었고, 근거로는 쓰지 않았어요.
+</details>
