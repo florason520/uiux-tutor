@@ -27,6 +27,7 @@
 | 데이터 | 처음에는 코드 안의 가짜 데이터(배열) → 저장이 필요한 기능에서 DB(Postgres) | 로그인·찜·장바구니 |
 | 로그인 | 그 기능에서 공식 문서를 확인해 고른다 | 로그인 기능 |
 | 결제 | 원하면 결제까지 만든다: PG사 **테스트 환경**(테스트 키)으로 결제창 → 서버에서 금액 확인·승인 → 결과 화면. 테스트 환경은 결제 승인이 가상이라 금액이 빠져나가지 않는다([토스페이먼츠 API 키](https://docs.tosspayments.com/reference/using-api/api-keys)) | 결제 기능 |
+| 저장소·이슈 | GitHub | 1장 준비 |
 | 배포 | GitHub + Vercel | 배포 장 |
 
 - 결제를 원하지 않으면 주문서 화면까지만 만든다. 원하면 기능명세서에 결제 기능을 넣고 장을 하나 둔다. 테스트 키는 학습자가 발급해 `.env.local` 에 넣는다. 라이브 키는 쓰지 않는다.
@@ -44,4 +45,4 @@
 | 이벤트 타입 | `(e: React.ChangeEvent<HTMLInputElement>)` 처럼 필요한 곳만 | `any` |
 | Next.js | `app/` 폴더(App Router), 서버 컴포넌트 기본, 필요한 곳만 `'use client'` | `pages/` 폴더 |
 | Tailwind 4 | CSS 파일의 `@import "tailwindcss";` 와 `@theme` 토큰 | `tailwind.config.js` 중심 설정 |
-| 커밋 메시지 | `type: 무엇을` (feat, fix, docs, style, refactor) | — |
+| 커밋 메시지 | `type: 무엇을` (feat, fix, docs, style, refactor), 기능을 끝내는 커밋은 끝에 `Closes #이슈번호` | — |
