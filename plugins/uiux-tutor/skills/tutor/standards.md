@@ -23,7 +23,7 @@
 
 | 쓰임 | 기본 | 언제 나오나 |
 |---|---|---|
-| 화면 | 출발점대로: HTML·CSS·JS 파일 → React(Vite) → Next.js(App Router) + TypeScript + Tailwind CSS | 0장, 옮기기 장 |
+| 화면 | 출발점대로: HTML·CSS·JS 파일 → React(Vite) → Next.js(App Router) + TypeScript + Tailwind CSS | 1장 준비, 옮기기 장 |
 | 데이터 | 처음에는 코드 안의 가짜 데이터(배열) → 저장이 필요한 기능에서 DB(Postgres) | 로그인·찜·장바구니 |
 | 로그인 | 그 기능에서 공식 문서를 확인해 고른다 | 로그인 기능 |
 | 결제 | 원하면 결제까지 만든다: PG사 **테스트 환경**(테스트 키)으로 결제창 → 서버에서 금액 확인·승인 → 결과 화면. 테스트 환경은 결제 승인이 가상이라 금액이 빠져나가지 않는다([토스페이먼츠 API 키](https://docs.tosspayments.com/reference/using-api/api-keys)) | 결제 기능 |
