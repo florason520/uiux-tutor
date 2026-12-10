@@ -7,7 +7,7 @@
     {
       "name": "uiux-tutor",
       "source": "./plugins/uiux-tutor",
-      "description": "AI와 함께 프로덕트를 기획부터 운영까지 해내도록 돕는 UIUX 프론트엔드 튜터(7개 도메인, 클론 역설계 포함)",
+      "description": "고른 사이트(또는 만들고 싶은 것)를 PRD·기능명세서로 정리하고, 그대로 만들며 필요한 지식을 가르치는 UIUX 프론트엔드 튜터",
       "author": {
         "name": "uiux-tutor"
       }

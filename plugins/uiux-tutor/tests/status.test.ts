@@ -1,25 +1,18 @@
 import { expect, test } from 'claude-code/testing'
 
-const V2 = {
-  version: 2,
-  current: 0,
-  projects: [
-    {
-      kind: 'clone',
-      scale: 'small',
-      domain: 'marketplace',
-      stage: '3 구현',
-      step: 'impl-auth',
-      flows: [{ built: true }, { built: false }],
-      dod: { done: 6, total: 17 },
-      reference: { map: [{ status: '완성' }, { status: '덜 됨' }, { status: '안 함' }] },
-    },
+const V3 = {
+  version: 3,
+  title: '대한민국 구석구석 클론',
+  chapters: [
+    { name: '준비', status: 'done' },
+    { name: '기획', status: 'done' },
+    { name: '디자인 시스템', status: 'done' },
+    { name: '머리글·푸터', status: 'doing' },
+    { name: '배포', status: 'todo' },
   ],
-}
-
-const V1 = {
-  units: [{ missions: [{ status: 'done' }, { status: 'todo' }, { status: 'todo', optional: true }] }],
-  site: { map: [{ status: '완성' }, { status: '덜 됨' }], flows: [{ status: '안 함' }] },
+  current: 3,
+  features: { done: 1, total: 18 },
+  learned: ['터미널', 'npm', 'JSX', '컴포넌트', 'flex'],
 }
 
 const USAGE = {
@@ -50,35 +43,27 @@ async function run($: any, on: any, file: unknown, usage: unknown = USAGE): Prom
   return seen.at(-1)
 }
 
-test('v2: 프로젝트·도메인·단계·step·완료 기준·흐름·구역과 사용량을 한 줄로 띄운다', async ($, on) => {
-  expect(await run($, on, V2)).toBe(
-    '📚 작은 프로젝트(클론 · 마켓플레이스) · 3 구현 · impl-auth · 완료 기준 6/17 · 흐름 구현 1/2 · 구역 완성 1/3 · 대화 42% · 5시간 23% · 주간 61%',
-  )
+test('이름·지금 장·기능·배운 것과 사용량을 한 줄로 띄운다', async ($, on) => {
+  expect(await run($, on, V3)).toBe('📚 대한민국 구석구석 클론 · 4/5장 머리글·푸터 · 기능 1/18 · 배운 것 5개 · 대화 42% · 5시간 23% · 주간 61%')
 })
 
-test('v2: 프로젝트가 아직 없으면 시작 인터뷰 중', async ($, on) => {
-  expect(await run($, on, { version: 2, projects: [] }, null)).toBe('📚 시작 인터뷰 중')
+test('사용량을 못 읽어도 진행 줄은 보인다', async ($, on) => {
+  expect(await run($, on, V3, null)).toBe('📚 대한민국 구석구석 클론 · 4/5장 머리글·푸터 · 기능 1/18 · 배운 것 5개')
+})
+
+test('모든 장을 끝내거나 건너뛰면 끝이라고 보인다', async ($, on) => {
+  const done = { ...V3, chapters: V3.chapters.map((c, i) => ({ ...c, status: i === 4 ? 'skipped' : 'done' })) }
+  expect(await run($, on, done, null)).toBe('📚 대한민국 구석구석 클론 · 5/5장 끝 · 기능 1/18 · 배운 것 5개')
+})
+
+test('목차를 정하기 전에는 이름과 배운 것만', async ($, on) => {
+  expect(await run($, on, { version: 3, title: '당근 클론' }, null)).toBe('📚 당근 클론 · 배운 것 0개')
+})
+
+test('예전(v2 이하) 파일은 튜터가 옮기기 전까지 이름만 보인다', async ($, on) => {
+  expect(await run($, on, { version: 2, projects: [] }, null)).toBe('📚 uiux-tutor')
 })
 
 test('진도 파일이 없는 폴더에서는 아무것도 띄우지 않는다', async ($, on) => {
   expect(await run($, on, undefined)).toBe(undefined)
-})
-
-test('사용량을 못 읽어도 진행 줄은 보인다', async ($, on) => {
-  expect(await run($, on, V2, null)).toBe(
-    '📚 작은 프로젝트(클론 · 마켓플레이스) · 3 구현 · impl-auth · 완료 기준 6/17 · 흐름 구현 1/2 · 구역 완성 1/3',
-  )
-})
-
-test('1.x 파일(옮기기 전)도 읽는다: 1부 진행률·구역·흐름', async ($, on) => {
-  expect(await run($, on, V1, null)).toBe('📚 진행률 50% (1/2) · 구역 완성 1/2 · 흐름 완성 0/1')
-})
-
-test('1.x 파일(옮기기 전)도 읽는다: 2부 프로젝트', async ($, on) => {
-  const part2 = {
-    ...V1,
-    part: 2,
-    product: { kind: 'clone', scale: 'small', step: 'impl-auth', flows: [{ built: true }, { built: false }], dod: { done: 6, total: 17 } },
-  }
-  expect(await run($, on, part2, null)).toBe('📚 2부 작은 프로젝트(클론) · impl-auth · 완료 기준 6/17 · 흐름 구현 1/2')
 })
