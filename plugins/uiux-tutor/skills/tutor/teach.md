@@ -32,9 +32,9 @@
 - **2장 디자인 시스템**: 디자인 시스템·토큰이 무엇이고 왜 화면보다 먼저인지, DESIGN.md 형식이 무엇인지 가르친 뒤, 튜터가 원본에서 잰 값(내 주제면 추천 값)으로 프로젝트 맨 위 `DESIGN.md` 를 만든다([docs.md](docs.md) "DESIGN.md"). 학습자가 `npx -p @google/design.md designmd lint DESIGN.md` 로 검사해 결과(명암 대비·참조 오류)를 읽고, 토큰을 직접 코드 토큰(Tailwind `@theme` 또는 CSS 변수)으로 옮긴 뒤 `export --format css-tailwind` 결과와 비교한다.
 - **3장부터**: 기능명세서의 기능을 묶어 장으로. 순서는 공통 부품 → 화면(위에서 아래로) → 동작 → 데이터(가짜 데이터 → API·DB) → 🔒 로그인이 필요한 것. 앞 장에서 만든 것을 뒤 장이 쓰게 한다.
 - **옮기기 장**: 출발점 표에서 "그 뒤"가 있으면 그 자리에 넣는다. 저장소·`docs/`·`DESIGN.md`·이슈는 그대로 이어 쓰고, 코드만 새 도구로 바꾼다. 차례(명령은 학습자가 친다):
-  1. 학습 폴더에 임시 폴더(예: `_new`)를 만들어 그 안에 새 프로젝트를 만든다. 빈 폴더라 만드는 도구가 막히지 않는다.
+  1. 학습 폴더에 새 프로젝트를 임시 이름(예: `cafe-react`, `cafe-next`)으로 만든다. 빈 폴더라 만드는 도구가 막히지 않는다. 이름은 npm 이름 규칙대로 소문자로 쓰고 밑줄(`_`)·점으로 시작하지 않는다(create-next-app이 거부한다).
   2. `project_dir` 의 옛 코드를 학습 폴더의 `archive-html/`(React에서 옮기면 `archive-react/`)로 옮긴다. `.git`·`docs/`·`DESIGN.md`·`.gitignore`·`README.md` 는 그대로 두고, `node_modules/` 는 옮기지 않고 지운다. 프로젝트 **밖**에 두는 까닭: 새 도구의 검사·빌드가 옛 코드까지 읽지 않게. 옮겨 적을 때 열어 보고, 지운 코드는 git 기록에도 남는다.
-  3. 임시 폴더의 새 파일을 `project_dir` 로 옮기고 임시 폴더를 지운다. `.gitignore`·`README.md` 는 양쪽에 있어 겹치므로 내용을 합친다 — 특히 `.gitignore` 를 합치지 않으면 `node_modules/`·`dist/` 가 커밋된다. 그다음 `project_dir` 에서 `npm install`. `.git`·`docs/`·`DESIGN.md` 는 그대로라 저장소와 이슈 번호가 이어진다.
+  3. 임시 폴더의 새 파일을 `project_dir` 로 옮기고(`node_modules/` 는 빼고) 임시 폴더를 지운다. `.gitignore`·`README.md` 는 양쪽에 있어 겹치므로 내용을 합친다 — 특히 `.gitignore` 를 합치지 않으면 `node_modules/`·`dist/` 가 커밋된다. 그다음 `project_dir` 에서 `npm install`. `.git`·`docs/`·`DESIGN.md` 는 그대로라 저장소와 이슈 번호가 이어진다.
   4. GitHub에 "React로 옮기기"(또는 "Next.js로 옮기기") 이슈를 하나 만들고, 기능명세서 맨 아래 교재 목차의 그 장에 번호를 적는다. 옮기기는 사용자에게 새 기능이 생기는 일이 아니라서 기능 목록 줄로 두지 않는다.
   5. 기능을 하나씩 옮기며 봐 주기를 한다(토큰은 2장에서 옮긴 것을 그대로 다시 쓴다). 모든 화면이 옛 화면과 같아지면 커밋하고(`Closes #번호`) `archive-…/` 폴더를 지운다.
 - **마지막 장 배포**.
