@@ -1,4 +1,4 @@
-﻿# uiux-tutor 상태 줄 — 예전 방식(Windows PowerShell). 보통은 플러그인이 직접 띄운다(hooks/status.ts).
+﻿# uiux-tutor 상태 줄 — 예전 방식(Windows PowerShell). 보통은 플러그인이 직접 띄운다(hooks/status.tsx).
 # Claude Code가 stdin으로 넘기는 JSON + 현재 폴더의 .tutor/progress.json 으로 한 줄을 만든다.
 $ErrorActionPreference = 'SilentlyContinue'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8

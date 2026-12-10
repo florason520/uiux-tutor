@@ -22,7 +22,7 @@
 
 ### 이커머스
 - 사이트 예: 컬리, 오늘의집, 무신사 / Shopify 상점, Amazon
-- 흐름 예: 상품 목록 → 상세 → 장바구니 → 주문서(결제 직전)
+- 흐름 예: 상품 목록 → 상세 → 장바구니 → 주문서 → 결제(원하면, PG사 테스트 환경) → 주문 완료
 - 처음 나오는 지식:
   - 결제 금액은 서버가 정한다 — 화면에서 보낸 금액을 믿지 않고 서버에 저장한 금액과 비교한다([토스페이먼츠 결제위젯](https://docs.tosspayments.com/guides/v2/payment-widget/integration))
   - 같은 요청 두 번 막기(멱등키) — 버튼을 두 번 눌러도 한 번만 처리([토스페이먼츠 멱등키](https://docs.tosspayments.com/reference/using-api/idempotency-key), [Shopify](https://shopify.engineering/building-resilient-payment-systems))

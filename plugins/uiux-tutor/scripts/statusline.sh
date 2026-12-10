@@ -1,5 +1,5 @@
 #!/bin/sh
-# uiux-tutor 상태 줄 — 예전 방식(macOS·Linux, jq 필요). 보통은 플러그인이 직접 띄운다(hooks/status.ts).
+# uiux-tutor 상태 줄 — 예전 방식(macOS·Linux, jq 필요). 보통은 플러그인이 직접 띄운다(hooks/status.tsx).
 input=$(cat)
 dir=$(printf '%s' "$input" | jq -r '.workspace.current_dir // .cwd // empty')
 out=""

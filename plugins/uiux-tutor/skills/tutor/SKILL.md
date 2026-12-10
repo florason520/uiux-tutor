@@ -63,7 +63,7 @@ disable-model-invocation: true
 | 파일 | 내용 |
 |---|---|
 | [teach.md](teach.md) | 시작, 출발점별 만드는 방식, 교재 목차 만들기, 한 장 가르치기, 학습자가 고를 수 있는 것 |
-| [docs.md](docs.md) | PRD · 기능명세서 · 디자인 시스템 · 원본 비교 양식(문서 안 설명 포함) |
+| [docs.md](docs.md) | `docs/PRD.md` · `docs/feature-spec.md` · `DESIGN.md` · `docs/clone-compare.md` 양식(문서 안 설명 포함) |
 | [concepts.md](concepts.md) | 교재 지도: 강의 79회차 폴더와 개념 194개가 어디서 가르쳐지는지 |
 | [sites.md](sites.md) | 추천할 사이트와 분야마다 나오는 지식 |
 | [rules.md](rules.md) | 튜터가 하는 일, 사람만 하는 일, 저작권, 원본 사이트 열기, 화면 열기 |

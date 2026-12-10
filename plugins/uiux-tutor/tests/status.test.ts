@@ -67,3 +67,30 @@ test('예전(v2 이하) 파일은 튜터가 옮기기 전까지 이름만 보인
 test('진도 파일이 없는 폴더에서는 아무것도 띄우지 않는다', async ($, on) => {
   expect(await run($, on, undefined)).toBe(undefined)
 })
+
+const FOOTER = { isManaged: false, isWorking: false, maxRows: 5, columns: 40 }
+
+test('터미널 상태 줄 자리에는 조각 단위로 줄내림되게 그리고, 같은 줄을 따로 띄우지 않는다', async ($, on) => {
+  await run($, on, V3)
+  const ui = await $.ui.mount({ plugin: 'uiux-tutor', surface: 'terminal', component: 'StatusLine', props: { ...FOOTER, text: null } })
+  expect(await ui.find({ key: 'uiux-tutor' })).toMatchObject({ type: 'Box' })
+  const texts = (await ui.findAll({ type: 'Text' })).map(t => t.text)
+  expect(texts).toEqual(['📚 대한민국 구석구석 클론 · ', '4/5장 머리글·푸터 · ', '기능 1/18 · ', '배운 것 5개 · ', '대화 42% · ', '5시간 23% · ', '주간 61%'])
+  await ui.unmount()
+})
+
+test('내 상태 줄 명령이 있으면 그 줄 아래에 붙인다', async ($, on) => {
+  await run($, on, V3, null)
+  const ui = await $.ui.mount({ plugin: 'uiux-tutor', surface: 'terminal', component: 'StatusLine', props: { ...FOOTER, text: 'main · node 24' } })
+  // 위에는 Claude Code가 그리는 내 명령의 줄, 아래에 튜터 줄
+  expect(await ui.drawn()).toMatchObject({ type: 'Box', children: [{ type: 'engine' }, { type: 'Box', props: { key: 'uiux-tutor' } }] })
+  expect(await ui.find({ type: 'Text', text: /배운 것 5개/ })).toBeDefined()
+  await ui.unmount()
+})
+
+test('진도 파일이 없으면 상태 줄 자리를 그대로 둔다', async ($, on) => {
+  await run($, on, undefined)
+  const ui = await $.ui.mount({ plugin: 'uiux-tutor', surface: 'terminal', component: 'StatusLine', props: { ...FOOTER, text: 'main · node 24' } })
+  expect(await ui.find({ type: 'Text', text: /📚/ })).toBeUndefined()
+  await ui.unmount()
+})
