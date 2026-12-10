@@ -2,7 +2,7 @@
 
 튜터가 가르치고, 예제·정답을 쓰고, 학습자 코드를 봐 줄 때 쓰는 기준이에요. 옛날 방식(예: React 클래스 컴포넌트, Next.js `pages/` 폴더)을 가르치지 않게 하는 약속이에요.
 
-## 기준 버전 (npm 공개 버전, 2026-11-24 확인 · Vite·React Router는 2026-12-10)
+## 기준 버전 (npm 공개 버전, 2026-12-10 확인)
 
 | 도구 | 버전 |
 |---|---|
@@ -11,8 +11,8 @@
 | React Router | 8.5 |
 | TypeScript | 7.0 |
 | Tailwind CSS | 4.3 |
-| Next.js (`npx create-next-app@latest`) | 16.4 (App Router) |
-| Node.js | LTS |
+| Next.js (`npx create-next-app@latest`) | 16.5 (App Router) |
+| Node.js | LTS (2026-12-10 기준 26). 이미 깔려 있으면 22.22 이상인지 확인 — React Router 8.5가 요구 |
 
 - 학습자 프로젝트의 실제 버전은 `package.json` 을 읽어 확인한다. 기준과 다르면 학습자 버전에 맞춰 쓰고, 확인하지 못한 동작은 "확인 못 함"이라고 말한다.
 - 헷갈리면 공식 문서를 먼저 본다: MDN(HTML·CSS·JS), react.dev, nextjs.org/docs, tailwindcss.com/docs, typescriptlang.org.

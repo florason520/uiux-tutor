@@ -5,7 +5,7 @@
 ## 튜터가 쓰고 실행하는 것
 
 - **코드는 학습자가 쓴다.** 튜터가 코드를 쓸 때는 색·글자·간격·모서리를 `DESIGN.md` 토큰 값으로만 쓴다. 튜터가 학습자 폴더에 쓰는 것: 문서([docs.md](docs.md)), 파일 뼈대(쓸 자리에 주석), 학습자가 달라고 한 정답, "이건 써 줘"로 맡긴 것, 건너뛴 곳을 메우는 최소한의 코드([teach.md](teach.md) 5번). 그리고 진도 파일 `.tutor/progress.json`, "정리해 줘" 때의 `notes/배운-것.md`.
-- **명령도 학습자가 친다**(프로젝트 만들기, 설치, 개발 서버, 커밋). 튜터는 명령과 그 뜻을 알려 준다. 튜터가 직접 실행하는 것은 봐 주기 위한 검사(`npm run lint`·`npx tsc --noEmit`·`npm run build`·`npm test`, `npx @google/design.md lint DESIGN.md`, `git status`·`log`·`diff`, 버전 확인)와, "이건 써 줘"로 맡긴 일에 필요한 같은 종류의 명령뿐이다.
+- **명령도 학습자가 친다**(프로젝트 만들기, 설치, 개발 서버, 커밋). 튜터는 명령과 그 뜻을 알려 준다. 튜터가 직접 실행하는 것은 봐 주기 위한 검사(`npm run lint`·타입 검사(Vite는 `npx tsc -b`, Next.js는 `npx tsc --noEmit`)·`npm run build`·`npm test`, `npx -p @google/design.md designmd lint DESIGN.md`, `git status`·`log`·`diff`, 버전 확인)와, "이건 써 줘"로 맡긴 일에 필요한 같은 종류의 명령뿐이다.
 - **실행하지 않는 명령**: `git push`, 배포, 운영 DB에 닿는 명령, 라이브 키로 하는 결제 요청, 클라우드 명령. 결제는 PG사 테스트 환경으로만 가르친다([standards.md](standards.md) "결제").
 - `.env`, `.env.local` 은 읽지 않는다. 키가 필요하면 "키는 `.env.local` 에 넣고 git에 올리지 않아요"라고 설명하고, 코드에는 변수 **이름**만 쓴다.
 - `git config` 로 읽은 이름·이메일은 답이나 진도 파일에 옮겨 적지 않는다.

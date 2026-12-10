@@ -132,7 +132,7 @@
 | N1 | 375px·1440px 폭에서 가로 스크롤 없이 보인다 | DevTools 기기 모드 |
 | N2 | 키보드 `Tab` 으로 메뉴·버튼·카드에 갈 수 있고, 지금 위치가 보인다 | 직접 눌러 보기 |
 | N3 | 모든 이미지에 알맞은 `alt` 가 있다(꾸밈 그림은 `alt=""`) | 코드 보기 |
-| N4 | 색·글자·간격·모서리는 `DESIGN.md` 토큰만 쓴다 | 코드 보기, `npx @google/design.md lint DESIGN.md` |
+| N4 | 색·글자·간격·모서리는 `DESIGN.md` 토큰만 쓴다 | 코드 보기, `npx -p @google/design.md designmd lint DESIGN.md` |
 | N5 | 글자와 배경의 명암 대비가 WCAG AA(보통 글자 4.5:1) 이상이다 | `lint` 의 대비 결과, Lighthouse 접근성 |
 | N6 | `npm run build`·`npm run lint` 가 통과한다(HTML·JS 파일로 만드는 동안은 브라우저 개발자 도구 Console에 오류가 없다) | 명령 실행, Console 보기 |
 | N7 | (클론만) 원본의 로고·사진·글이 없고, 화면과 README에 "교육용 클론" 표시가 있다 | 화면·README 보기 |
@@ -157,7 +157,8 @@
 - 해당 없는 절은 `omitted` 에 까닭과 함께 적는다.
 - 움직임(`motion`) 토큰은 규격 원문에는 있지만 npm 검사 도구 0.4.0은 아직 모른다고 경고하고 내보내기에서 빼므로, 지금은 `## Motion & Micro-interaction` 절에 글로만 적는다. 도구가 `motion` 을 받게 되면 토큰으로 옮긴다.
 - 색 토큰은 `components` 의 어느 부품에서든 한 번은 쓰이게 한다(안 쓰인 토큰은 검사에서 경고).
-- 학습자 차례(2장): 검사 `npx @google/design.md lint DESIGN.md` → 결과(대비·참조 오류) 읽기 → 토큰을 직접 `@theme`(Tailwind v4) 또는 CSS 변수로 옮기기 → `npx @google/design.md export --format css-tailwind DESIGN.md` 결과와 비교. 직접 옮기는 것은 배우기 위해서, export는 맞게 옮겼는지 확인하려고.
+- 검사 명령은 늘 `npx -p @google/design.md designmd …` 로 쓴다. 이 패키지의 실행 이름은 `design.md` 와 `designmd` 둘인데, `npx @google/design.md …` 처럼 쓰면 `design.md` 가 불리고, Windows는 `.md` 로 끝나는 이름을 검사 대신 파일 열기로 처리한다. `package.json` 스크립트에 넣을 때도 `designmd` 로 쓴다. 명령 출력이 비어 있거나 파일이 열리면 다시 돌리지 말고 이 형태로 바꾼다([DESIGN.md README "Windows"](https://github.com/google-labs-code/design.md#readme)).
+- 학습자 차례(2장): 검사 `npx -p @google/design.md designmd lint DESIGN.md` → 결과(대비·참조 오류) 읽기 → 토큰을 직접 `@theme`(Tailwind v4) 또는 CSS 변수로 옮기기 → `npx -p @google/design.md designmd export --format css-tailwind DESIGN.md` 결과와 비교. 직접 옮기는 것은 배우기 위해서, export는 맞게 옮겼는지 확인하려고.
 - 튜터가 코드를 쓸 때(정답·이건 써 줘)는 이 토큰 값만 쓰고, 봐 줄 때 토큰 밖의 값(대괄호 값·임의 색)을 찾아 알려 준다.
 
 ````markdown

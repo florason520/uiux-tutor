@@ -40,7 +40,7 @@
 - 사이트 예: 텀블벅, 와디즈, NOL 티켓 / Airbnb, Kickstarter
 - 흐름 예: 목록 → 상세 → 날짜·좌석·후원 단계 고르기 → 확인 화면
 - 처음 나오는 지식:
-  - 잠깐 잡아 두기와 시간이 지나면 풀기([Ticketmaster](https://discover.ticketmaster.com.au/guide-to/ticketmasters-guide-to-smart-queue-15286))
+  - 대기열과, 차례가 오면 정해진 시간 동안 자리를 잡아 두기([Ticketmaster](https://discover.ticketmaster.com.au/guide-to/ticketmasters-guide-to-smart-queue-15286))
   - 동시에 몰려도 남은 수량보다 많이 팔지 않기([우아한형제들](https://techblog.woowahan.com/2631/))
   - 펀딩은 마감 뒤에 결제([텀블벅](https://docs.channel.io/tumblbug/ko/articles/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%ED%9B%84%EC%9B%90%EC%9D%80-%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80%EC%9A%94-4ffebff2))
 

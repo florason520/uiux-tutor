@@ -175,7 +175,7 @@ claude plugin marketplace remove uiux-tutor-market
 
 **PRD·기능명세서는 내가 써야 하나요?** → 튜터가 만들어 줘요. 문서 안에 절마다 설명이 있어서 읽으면서 배워요. 바꾸고 싶은 곳은 말하면 고쳐 줘요.
 
-**DESIGN.md는 뭐예요?** → 구글이 공개한 [디자인 시스템 문서 형식](https://github.com/google-labs-code/design.md)이에요. 색·글자·간격 값(토큰)과 그 값을 어디에 쓰는지 설명이 한 파일에 있어서, 나도 AI도 같은 값을 보고 화면을 만들어요. `npx @google/design.md lint DESIGN.md` 로 글자와 바탕의 명암 대비까지 검사할 수 있어요.
+**DESIGN.md는 뭐예요?** → 구글이 공개한 [디자인 시스템 문서 형식](https://github.com/google-labs-code/design.md)이에요. 색·글자·간격 값(토큰)과 그 값을 어디에 쓰는지 설명이 한 파일에 있어서, 나도 AI도 같은 값을 보고 화면을 만들어요. `npx -p @google/design.md designmd lint DESIGN.md` 로 글자와 바탕의 명암 대비까지 검사할 수 있어요.
 
 **강의 자료가 있어야 하나요?** → 없어도 돼요. 튜터가 공개된 [UIUX 프론트엔드 강의](https://github.com/joona0306/uiux-frontend-course)의 해당 절을 읽고 내 프로젝트에 맞춰 가르쳐요.
 
