@@ -293,9 +293,9 @@ claude plugin update uiux-tutor@uiux-tutor-market
 
 **튜터가 내 화면이나 원본 서비스를 못 열어요.** → `claude --chrome` 으로 시작했는지, `/chrome` 에서 연동이 켜져 있는지 확인하세요. 그래도 안 되면 화면 캡처를 붙여 주세요.
 
-**`/uiux-tutor:tutor` 가 안 보여요.** → `claude plugin list` 로 설치를 확인하고 Claude Code를 다시 여세요.
+**`/uiux-tutor:tutor` 가 안 보여요.** → `claude plugin list` 로 설치를 확인하세요. 꺼져 있으면 `claude plugin enable uiux-tutor` 를 입력하고, Claude Code에서 `/reload-plugins` 를 하거나 다시 여세요.
 
-**튜터가 코드를 짜 주나요?** → 아니요. 코드는 작업 AI 창에서 내가 맡겨서 만들어요. 튜터는 맡기기 전 사양과 맡긴 뒤 결과를 리뷰해요. 무엇을 맡기고 무엇을 고쳤는지 설명할 수 있어야 통과해요.
+**튜터가 코드를 짜 주나요?** → 내 파일에 코드를 써 넣지는 않아요. 코드는 작업 AI 창에서 내가 맡겨서 만들고, 튜터는 맡기기 전 사양과 맡긴 뒤 결과를 리뷰해요. 다만 달라고 하면 정답 코드를 대화창에 보여 주고 한 줄씩 설명해 줘요(4절 "알아 둘 것").
 
 **왜 창이 두 개인가요?** → 만드는 과정을 보지 않은 쪽이 리뷰해야 놓친 것이 보여요. Claude Code 공식 [모범 사례](https://code.claude.com/docs/en/best-practices)도 두 번째 세션을 독립 리뷰어로 쓰라고 해요. 그래서 작업 AI 창은 만들고, 튜터 창은 가르치고 리뷰만 해요. 띄우는 법은 3절 "두 창 띄우기"에 있어요.
 
